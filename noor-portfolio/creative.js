@@ -49,3 +49,41 @@
     });
   });
 })();
+
+// scrolling down: the MEET-N00R picture frame rises ahead of the page and pushes the chrome name off the top
+(function () {
+  const hero = document.querySelector('.hero'), name = hero && hero.querySelector('h1');
+  const frame = document.querySelector('.meet'), desk = document.querySelector('.desktop');
+  if (!name || !frame || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const LEAD = .74;                 // the frame reaches its place after this share of the first screen
+  let H, rest, bottom, queued = false;
+  function measure() {
+    H = hero.offsetHeight;
+    const t = frame.style.translate;
+    frame.style.transform = ''; frame.style.translate = '';
+    rest = frame.getBoundingClientRect().top - desk.getBoundingClientRect().top;   // where the frame ends up on screen
+    frame.style.translate = t;
+    bottom = name.offsetTop + name.offsetHeight * .93;                             // underside of the letters
+    draw();
+  }
+  function draw() {
+    queued = false;
+    const y = Math.max(0, scrollY), deskTop = H - y;
+    let edge = deskTop;
+    frame.parentNode.classList.toggle('lead', y < H);    // in front of the grey bar until it settles
+    if (y < H) {
+      const top = Math.max(rest, H - (H - rest) * y / (H * LEAD));
+      frame.style.transform = `translateY(${top - deskTop - rest}px)`;
+      if (!frame.classList.contains('closed')) edge = Math.min(edge, top);
+    } else frame.style.transform = '';
+    // last stretch: a little extra so the name is fully gone when the frame stops
+    const near = Math.max(0, 1 - Math.max(0, edge - rest) / (H * .3));
+    const extra = edge < bottom ? (rest + 20) * near * near : 0;
+    name.style.transform = `translateY(${Math.min(0, edge - bottom) - extra}px)`;
+  }
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(draw); } }, { passive: true });
+  addEventListener('resize', measure);
+  addEventListener('load', measure);
+  document.fonts.ready.then(measure);
+  measure();
+})();

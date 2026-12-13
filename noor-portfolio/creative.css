@@ -12,13 +12,9 @@ button { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* ---------- opening: full-screen photo, chrome name along the bottom ---------- */
-.hero { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; align-items: center; overflow: hidden; background: #b9b7b8 50% 60% / cover no-repeat; color: #0c0c0c; text-transform: uppercase; }
-.hero-logo { margin-top: 6.4vh; font-family: "NHG Black", "Inter Tight", Helvetica, sans-serif; font-size: clamp(24px, 2.65vw, 44px); line-height: .87; letter-spacing: -.02em; text-align: center; }
-.hero nav { display: flex; gap: clamp(14px, 1.6vw, 26px); margin-top: 3vh; font-family: "NHG Roman", Helvetica, sans-serif; font-size: clamp(11px, .95vw, 15px); }
-.hero nav a { padding: .4em 0; }
-.hero nav a:hover, .hero nav a[aria-current] { text-decoration: underline; text-underline-offset: .2em; }
-.hero h1 { margin-top: auto; width: 100%; padding-bottom: 5.5vh; line-height: 0; }
+/* ---------- opening: light grey gradient, chrome name along the bottom ---------- */
+.hero { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: radial-gradient(circle max(50vw, 50vh) at 50% 50%, #e7e7e7 22%, #e2e2e2 50%, #dfdfdf 57%, #d7d7d7 75%, #cfcfcf 100%); }
+.hero h1 { position: absolute; left: -.9%; bottom: 6.6%; width: 100.6%; line-height: 0; will-change: transform; }
 .hero h1 img { display: block; width: 100%; height: auto; }
 
 /* ---------- old computer desktop ---------- */
@@ -53,7 +49,8 @@ dl { font-size: 18px; line-height: 1.25; }
 dd b { display: block; font-size: 20px; }
 
 /* windows */
-.windows { position: relative; padding: 28px 0 0; display: flow-root; }
+.windows { position: relative; margin-top: -26px; display: flow-root; }
+.windows.lead { z-index: 60; }
 .win { background: var(--grey); border: 2px solid; border-color: #f3f1ee #55524d #55524d #f3f1ee; box-shadow: 0 0 0 1px #8f8b85; padding: 6px; }
 .win.closed { visibility: hidden; }
 .win-bar { display: flex; align-items: center; justify-content: space-between; height: 36px; padding: 0 4px 0 8px; background: var(--blue); color: #fff; user-select: none; }
@@ -81,14 +78,10 @@ dd b { display: block; font-size: 20px; }
 
 @media (max-width: 1000px) {
   .clock .date { display: none; }
-  .about { grid-template-columns: 1fr; gap: 30px; padding-top: 40px; }
-  .windows { max-width: 620px; width: 100%; }
+  .about { grid-template-columns: 1fr; gap: 44px; padding-top: 28px; }
+  .windows { order: -1; margin-top: 0; max-width: 620px; width: 100%; }
 }
 @media (max-width: 720px) {
-  .hero { background-position: 50% 100%; }
-  .hero nav { font-size: 12px; gap: 18px; }
-  .hero nav a { padding: .8em 0; }
-  .hero h1 { padding-bottom: 12vh; }
   .taskbar { gap: 8px; padding: 0 8px; font-size: 16px; }
   .start { padding-right: 8px; }
   .start summary { padding: 0 9px; }
@@ -96,7 +89,7 @@ dd b { display: block; font-size: 20px; }
   .tab { flex: 1; width: auto; padding: 0 4px; }
   .dock .tab { flex: none; padding: 0 14px; }
   .clock { display: none; }
-  .about { padding: 36px 20px 44px; }
+  .about { padding: 24px 20px 44px; }
   .title { width: min(100%, 320px); }
   .word { zoom: .74; }
   .bio { text-align: left; font-size: 16px; }
@@ -104,4 +97,3 @@ dd b { display: block; font-size: 20px; }
   .windows .win-bar { cursor: default; }
   .meet { width: 86%; } .socials { width: 78%; margin-left: 22%; }
 }
-@media (max-height: 520px) { .hero { min-height: 420px; } }
