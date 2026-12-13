@@ -88,6 +88,7 @@ addEventListener('resize', fitWordmark);
     { url: 'work.html', title: 'work' },
     { url: 'values.html', title: 'values' },
     { url: 'projects.html', title: 'projects' },
+    { url: 'contact.html', title: 'contact' },
   ];
   // fallback entries, used if pages can't be fetched (e.g. opened straight from disk)
   let index = PAGES.map(p => ({ title: p.title, snippet: p.title + ' page', url: p.url }));
@@ -264,3 +265,27 @@ function thicken(h) {
   word.addEventListener('pointermove', e => setTargets(e.clientX));
   word.addEventListener('pointerleave', () => setTargets(null));
 }
+
+// contact page: sends the form through Formspree without leaving the page
+(function () {
+  const form = document.querySelector('.contact-form');
+  if (!form || !form.dataset.formId) return;
+  const status = form.querySelector('.contact-status'), btn = form.querySelector('button');
+  form.action = 'https://formspree.io/f/' + form.dataset.formId;
+  form.hidden = false;
+  document.querySelector('.contact-note').hidden = true;
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    btn.disabled = true;
+    status.textContent = 'sending...';
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error(res.status);
+      form.reset();
+      status.textContent = "thank you! your message was sent.";
+    } catch (err) {
+      status.textContent = "that didn't send. please try again, or message me on linkedin.";
+    }
+    btn.disabled = false;
+  });
+})();
