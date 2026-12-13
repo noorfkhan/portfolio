@@ -1,9 +1,11 @@
 /* Creative portfolio: its own look, separate from styles.css */
 @font-face { font-family: "NHG Black"; src: url("fonts/NeueHaasGrotDisp-95Black-Trial.otf") format("opentype"); font-display: swap; }
 @font-face { font-family: "NHG Roman"; src: url("fonts/NeueHaasGrotDisp-55Roman-Trial.otf") format("opentype"); font-display: swap; }
+@font-face { font-family: "NHG Medium"; src: url("fonts/NeueHaasGrotDisp-65Medium-Trial.otf") format("opentype"); font-display: swap; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-:root { color-scheme: light; --grey: #d5d1cb; --blue: #00008b; --serif: "Philosopher", "Palatino", serif; --pixel: "Jersey 10", monospace; }
-body { background: #fff; color: #1d1f1c; font-family: var(--serif); }
+:root { color-scheme: light; --grey: #d5d1cb; --blue: #00008b; --sans: "NHG Roman", "Inter Tight", Helvetica, Arial, sans-serif; --medium: "NHG Medium", "Inter Tight", Helvetica, Arial, sans-serif; --pixel: "Jersey 10", monospace; }
+body { background: #fff; color: #1d1f1c; font-family: var(--sans); }
+b { font-family: var(--medium); font-weight: 400; }
 a { color: inherit; text-decoration: none; }
 ul { list-style: none; }
 button { font: inherit; color: inherit; }
@@ -21,39 +23,33 @@ button { font: inherit; color: inherit; }
 
 /* ---------- old computer desktop ---------- */
 .desktop { position: relative; z-index: 1; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; background: #fff; }
-.taskbar { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 14px; height: 48px; padding: 0 12px; background: var(--grey); border-bottom: 1px solid #b8b4ae; font-style: italic; font-size: 18px; }
+.taskbar { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 14px; height: 48px; padding: 0 12px; background: var(--grey); border-bottom: 1px solid #b8b4ae; font-size: 16px; }
 .start summary, .tab, .x { border: 2px solid; border-color: #f7f5f2 #77736d #77736d #f7f5f2; background: #dedad5; cursor: pointer; }
 .start { position: relative; padding-right: 14px; border-right: 2px solid #b0aca5; }
-.start summary { list-style: none; padding: 0 14px; height: 34px; line-height: 29px; font-weight: 700; font-style: normal; }
+.start summary { list-style: none; padding: 0 14px; height: 34px; line-height: 29px; font-family: var(--medium); }
 .start summary::-webkit-details-marker { display: none; }
 .start[open] summary, .tab:active, .x:active { border-color: #77736d #f7f5f2 #f7f5f2 #77736d; }
 .start ul { position: absolute; top: 42px; left: 0; min-width: 190px; padding: 4px; background: #dedad5; border: 2px solid; border-color: #f7f5f2 #55524d #55524d #f7f5f2; }
 .start li a { display: block; padding: 9px 12px; }
 .start li a:hover, .start li a:focus-visible { background: var(--blue); color: #fff; }
 .tabs { display: flex; gap: 6px; min-width: 0; }
-.tab { width: clamp(90px, 14vw, 200px); height: 34px; line-height: 29px; text-align: center; color: #6f6b66; font-style: italic; white-space: nowrap; }
+.tab { width: clamp(90px, 14vw, 200px); height: 34px; line-height: 29px; text-align: center; color: #6f6b66; white-space: nowrap; }
 .tab:hover { color: #1d1f1c; }
 .tab[aria-current] { color: #1d1f1c; border-color: #77736d #f7f5f2 #f7f5f2 #77736d; background: #ebe8e4; }
 .clock { margin-left: auto; display: flex; gap: 22px; height: 36px; line-height: 32px; padding: 0 12px; border: 2px solid; border-color: #77736d #f7f5f2 #f7f5f2 #77736d; font-size: 16px; white-space: nowrap; }
 
 .about { flex: 1; display: grid; grid-template-columns: minmax(0, 39fr) minmax(0, 52fr); gap: 2.2vw; padding: 54px 4.5vw 60px; width: 100%; max-width: 1640px; margin: 0 auto; }
 .title { width: min(100%, 440px); color: #232622; }
-.word { display: flex; align-items: flex-end; height: 92px; line-height: .8; }
-.word b { font-weight: 400; }
-.word b:nth-child(1) { font: 78px/.8 "Bowlby One", sans-serif; letter-spacing: -.06em; }
-.word b:nth-child(2) { font: 100px/.86 "Anton", sans-serif; }
-.word b:nth-child(3) { font: 72px/.8 "Bowlby One", sans-serif; transform: scaleX(.8); transform-origin: 0 100%; margin-right: -.16em; }
-.word b:nth-child(4) { font: 92px/.86 "Anton", sans-serif; margin: 0 .03em; }
-.word b:nth-child(5) { font: 84px/.8 "Bowlby One", sans-serif; }
+.word { display: block; font: 400 104px/.8 "NHG Black", "Inter Tight", Helvetica, sans-serif; letter-spacing: -.055em; }
 .me { display: block; width: 100%; height: auto; margin-top: -17%; fill: currentColor; }
-.info h3 { font-style: italic; font-weight: 400; color: #0000d6; font-size: clamp(28px, 2.9vw, 42px); line-height: 1.1; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .12em; margin: 22px 0 12px; }
+.info h3 { font-family: var(--medium); font-weight: 400; letter-spacing: -.025em; color: #0000d6; font-size: clamp(28px, 2.9vw, 42px); line-height: 1.1; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .12em; margin: 22px 0 12px; }
 .info .name { color: #78007d; font-size: clamp(36px, 4.1vw, 60px); margin: 26px 0 10px; }
-.bio { font-weight: 700; font-style: italic; font-size: 17px; line-height: 1.4; text-align: justify; max-width: 580px; }
+.bio { font-size: 17px; line-height: 1.45; max-width: 580px; }
 .skills { display: flex; flex-wrap: wrap; gap: 16px; }
 .skills li { width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle, #efedea 0 56%, transparent 57%), conic-gradient(#6fb6c9, #31559b, #7a3fb0, #e0567a, #6fb6c9); box-shadow: 2px 3px 5px rgba(0,0,0,.28); }
 .skills i { width: 29px; height: 29px; border-radius: 6px; display: grid; place-items: center; font: 400 14px/1 "NHG Black", Helvetica, sans-serif; }
 .skills svg { width: 20px; }
-dl { font-style: italic; font-size: 18px; line-height: 1.25; }
+dl { font-size: 18px; line-height: 1.25; }
 dd b { display: block; font-size: 20px; }
 
 /* windows */
