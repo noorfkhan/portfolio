@@ -185,7 +185,7 @@ function rollify(a, withArrow) {
   if (withArrow) a.insertAdjacentHTML('beforeend', '<svg class="arrow" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>');
 }
 document.querySelectorAll('.menu li a').forEach(a => rollify(a, true));
-document.querySelectorAll('.nav-left a, .menu-info a').forEach(a => rollify(a, false));
+document.querySelectorAll('.nav-left a, .nav-creative a, .menu-info a').forEach(a => rollify(a, false));
 
 // corner badge: true shape morph from nk to the cursive nk across the page (no blur)
 (function () {
