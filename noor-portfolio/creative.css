@@ -49,8 +49,7 @@ dl { font-size: 18px; line-height: 1.25; }
 dd b { display: block; font-size: 20px; }
 
 /* windows */
-.windows { position: relative; margin-top: -26px; display: flow-root; }
-.windows.lead { z-index: 60; }
+.windows { position: relative; padding: 28px 0 0; display: flow-root; }
 .win { background: var(--grey); border: 2px solid; border-color: #f3f1ee #55524d #55524d #f3f1ee; box-shadow: 0 0 0 1px #8f8b85; padding: 6px; }
 .win.closed { visibility: hidden; }
 .win-bar { display: flex; align-items: center; justify-content: space-between; height: 36px; padding: 0 4px 0 8px; background: var(--blue); color: #fff; user-select: none; }
@@ -78,8 +77,8 @@ dd b { display: block; font-size: 20px; }
 
 @media (max-width: 1000px) {
   .clock .date { display: none; }
-  .about { grid-template-columns: 1fr; gap: 44px; padding-top: 28px; }
-  .windows { order: -1; margin-top: 0; max-width: 620px; width: 100%; }
+  .about { grid-template-columns: 1fr; gap: 30px; padding-top: 40px; }
+  .windows { max-width: 620px; width: 100%; }
 }
 @media (max-width: 720px) {
   .taskbar { gap: 8px; padding: 0 8px; font-size: 16px; }
@@ -89,7 +88,7 @@ dd b { display: block; font-size: 20px; }
   .tab { flex: 1; width: auto; padding: 0 4px; }
   .dock .tab { flex: none; padding: 0 14px; }
   .clock { display: none; }
-  .about { padding: 24px 20px 44px; }
+  .about { padding: 36px 20px 44px; }
   .title { width: min(100%, 320px); }
   .word { zoom: .74; }
   .bio { text-align: left; font-size: 16px; }
