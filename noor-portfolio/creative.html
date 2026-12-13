@@ -11,65 +11,79 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="creative.css?v=1">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bowlby+One&family=Jersey+10&family=Philosopher:ital,wght@0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="creative.css?v=2">
 </head>
-<body>
+<body class="home">
 
-<header>
-  <nav aria-label="Creative portfolio">
+<!-- opening: swap media/creative-hero.jpg for a wide portrait photo (2000px or more) -->
+<header class="hero" style="background-image:url(media/creative-hero.jpg)">
+  <a class="hero-logo" href="index.html" aria-label="Noor Khan, back to the main site">Noor<br>Khan</a>
+  <nav aria-label="Main">
     <a href="creative.html" aria-current="page">home</a>
     <a href="creative-contents.html">contents</a>
     <a href="creative-staff-bio.html">staff bio</a>
+    <a href="contact.html">contact</a>
   </nav>
+  <h1><img src="media/creative-noorkhan-chrome.webp" width="2543" height="501" alt="NoorKhan" fetchpriority="high"></h1>
 </header>
 
-<!-- chrome binder ring, reused between the prints -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="ring" viewBox="0 0 64 18">
-      <circle cx="7" cy="10" r="5" fill="#141414"/>
-      <circle cx="57" cy="13" r="5" fill="#141414"/>
-      <path d="M8 15.500C22 16.500 42 16.500 55 18.500" fill="none" stroke="#000" stroke-opacity=".2" stroke-width="3" stroke-linecap="round"/>
-      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M7 10C6.500 6.500 9 5.500 14 5.700L47 7C55 7.300 58.500 8.500 57.500 13" stroke="#262626" stroke-width="6"/>
-        <path d="M7.200 9.600C7 6.800 9.200 5.500 14 5.600L47 6.900C54.500 7.200 57.800 8.500 57.200 12.500" stroke="#9c9c9c" stroke-width="4.400"/>
-        <path d="M10 7.200C12 6.600 14 6.700 16 6.800L46 8C51 8.200 54.500 8.800 56 10.500" stroke="#3a3a3a" stroke-width="1.500"/>
-        <path d="M11 4.900L30 5.300M36 5.600L48 6C51.500 6.200 54.500 6.900 56.500 8.400" stroke="#fff" stroke-width="1.300"/>
-      </g>
-    </symbol>
-  </defs>
-</svg>
-
-<main class="binder">
-  <h1 class="sr-only">Noor Khan, creative portfolio</h1>
-  <!-- the four prints: swap the pictures in media/ to change them (portrait photos, about 3:4) -->
-  <ul class="strip" tabindex="0" aria-label="Photos">
-    <li class="print p1">
-      <div class="paper"><img src="media/banner-about.jpg" alt=""></div>
-      <svg class="ring r1" viewBox="0 0 64 18" aria-hidden="true"><use href="#ring"/></svg>
-      <svg class="ring r2" viewBox="0 0 64 18" aria-hidden="true"><use href="#ring"/></svg>
-    </li>
-    <li class="print p2">
-      <div class="paper"><img src="media/banner-values.jpg" alt=""></div>
-      <svg class="ring r1" viewBox="0 0 64 18" aria-hidden="true"><use href="#ring"/></svg>
-      <svg class="ring r2" viewBox="0 0 64 18" aria-hidden="true"><use href="#ring"/></svg>
-    </li>
-    <li class="print p3">
-      <div class="paper"><img src="media/banner-work.jpg" alt=""></div>
-      <svg class="ring r1" viewBox="0 0 64 18" aria-hidden="true"><use href="#ring"/></svg>
-      <svg class="ring r2" viewBox="0 0 64 18" aria-hidden="true"><use href="#ring"/></svg>
-    </li>
-    <li class="print p4">
-      <div class="paper"><img src="media/home-photo.jpg" alt=""></div>
-    </li>
-  </ul>
+<main class="desktop">
+  <div class="taskbar">
+    <details class="start">
+      <summary>Start</summary>
+      <ul>
+        <li><a href="index.html">main portfolio</a></li>
+        <li><a href="noor-khan-resume.pdf" target="_blank" rel="noopener">resume</a></li>
+        <li><a href="contact.html">contact me</a></li>
+      </ul>
+    </details>
+    <nav class="tabs" aria-label="Creative portfolio">
+      <a class="tab" href="creative.html" aria-current="page">home</a>
+      <a class="tab" href="creative-contents.html">contents</a>
+      <a class="tab" href="creative-staff-bio.html">staff bio</a>
+    </nav>
+    <p class="clock"><span class="date"></span><span class="time"></span></p>
+  </div>
+  <div class="about">
+    <section class="info">
+      <h2 class="title" aria-label="about me!"><span class="word" aria-hidden="true"><b>a</b><b>b</b><b>o</b><b>u</b><b>t</b></span><svg class="me" viewBox="0 -1750 3875 1750" aria-hidden="true" shape-rendering="crispEdges"><path d="M125 -375H250V-750H375V-875H125V-625H0V-875H122V-1000H500V-878H625V-1000H1000V-878H1125V-1000H1500V-875H1625V-625H1500V-375H1375V-125H1625V-250H1750V-500H1875V-625H2000V-497H1875V-247H1750V-122H1625V0H1250V-125H1125V-375H1250V-750H1375V-875H1125V-625H1000V-375H875V0H625V-375H750V-750H875V-875H625V-625H500V-375H375V0H1V-125H125ZM2000 -625H2125V-750H2250V-875H2375V-1000H2750V-875H2875V-750H2750V-622H2625V-497H2500V-375H2250V-125H2624V-250H2750V-500H2872V-625H3000V-500H2875V-247H2750V-125H2627V0H2125V-125H2000ZM2500 -750H2375V-625H2250V-500H2500V-625H2625V-875H2500ZM3625 -1625V-1750H3875V-1500H3750V-1250H3625V-875H3500V-625H3375V-375H3250V-750H3375V-1250H3500V-1625ZM3000 -250H3250V0H3000Z"/></svg></h2>
+      <h3 class="name">Noor Khan</h3>
+      <p class="bio">Hello! I'm Noor Khan. I work at the intersection of politics, media, and design through my journalism, competitive debate, research, and filmmaking. I'm drawn to the spaces where information meets expression.</p>
+      <h3>SKILLS</h3>
+      <ul class="skills">
+        <li title="Premiere Pro"><i style="background:#2a0a4a;color:#e3a6ff" aria-hidden="true">Pr</i><span class="sr-only">Premiere Pro</span></li>
+        <li title="After Effects"><i style="background:#1f0a55;color:#b9a5ff" aria-hidden="true">Ae</i><span class="sr-only">After Effects</span></li>
+        <li title="Photoshop"><i style="background:#04213a;color:#5cc0ff" aria-hidden="true">Ps</i><span class="sr-only">Photoshop</span></li>
+        <li title="Illustrator"><i style="background:#331300;color:#ffa13d" aria-hidden="true">Ai</i><span class="sr-only">Illustrator</span></li>
+        <li title="InDesign"><i style="background:#4a0520;color:#ff6f9f" aria-hidden="true">Id</i><span class="sr-only">InDesign</span></li>
+        <li title="Videography"><i style="background:#111;color:#fff" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="7" width="12" height="10" rx="2"/><path d="m16 11 5-3v8l-5-3z"/></svg></i><span class="sr-only">Videography</span></li>
+      </ul>
+      <h3>EDUCATION</h3>
+      <dl>
+        <dt>2025-2029</dt>
+        <dd><b>PALO ALTO HIGH SCHOOL</b>advanced journalism broadcast, social justice pathway</dd>
+      </dl>
+    </section>
+    <div class="windows">
+      <section class="win meet" aria-label="Meet Noor">
+        <div class="win-bar"><h3>MEET-N00R</h3><button class="x" type="button" aria-label="Close window"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1 9 9M9 1 1 9"/></svg></button></div>
+        <!-- placeholder: replace the star with a photo: <img src="media/your-photo.jpg" alt="Noor Khan"> -->
+        <div class="win-photo"><img class="star" src="logos/star.svg" alt=""></div>
+      </section>
+      <section class="win socials" aria-label="Socials">
+        <div class="win-bar"><h3>SOCIALS</h3><button class="x" type="button" aria-label="Close window"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1 9 9M9 1 1 9"/></svg></button></div>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/noorfk/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M7 10v7M7 7v.01M11 17v-7M11 13.5c0-2 1.2-3.5 3-3.5s3 1.2 3 3.5V17"/></svg>@noorfk</a></li>
+          <li><a href="https://infocusnews.tv/staff_name/noor-khan/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="m8 2 4 4 4-4"/></svg>InFocus News</a></li>
+          <li><a href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>send a message</a></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <div class="dock" aria-label="Closed windows"></div>
 </main>
 
-<footer>
-  <p><a href="index.html" aria-label="Noor Khan, back to the main site">noor khan</a> / creative portfolio</p>
-  <p>2026</p>
-</footer>
-
+<script src="creative.js?v=1"></script>
 </body>
 </html>

@@ -89,6 +89,7 @@ addEventListener('resize', fitWordmark);
     { url: 'values.html', title: 'values' },
     { url: 'projects.html', title: 'projects' },
     { url: 'contact.html', title: 'contact' },
+    { url: 'creative.html', title: 'creative' },
   ];
   // fallback entries, used if pages can't be fetched (e.g. opened straight from disk)
   let index = PAGES.map(p => ({ title: p.title, snippet: p.title + ' page', url: p.url }));
