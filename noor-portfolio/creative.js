@@ -68,3 +68,14 @@
   addEventListener('load', draw);
   draw();
 })();
+
+// contents page: folders without a page yet open a small "coming soon" window
+(function () {
+  const win = document.querySelector('.soon');
+  if (!win) return;
+  document.querySelectorAll('[data-soon]').forEach(b => b.addEventListener('click', () => {
+    win.querySelector('h2').textContent = b.dataset.soon;
+    win.showModal();
+  }));
+  win.addEventListener('click', e => { if (e.target === win || e.target.closest('.x')) win.close(); });
+})();
