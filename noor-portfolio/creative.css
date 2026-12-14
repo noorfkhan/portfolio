@@ -3,13 +3,13 @@
 @font-face { font-family: "NHG Roman"; src: url("fonts/NeueHaasGrotDisp-55Roman-Trial.otf") format("opentype"); font-display: swap; }
 @font-face { font-family: "NHG Medium"; src: url("fonts/NeueHaasGrotDisp-65Medium-Trial.otf") format("opentype"); font-display: swap; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-:root { color-scheme: light; --grey: #d1d1d1; --blue: #00008b; --sans: "NHG Roman", "Inter Tight", Helvetica, Arial, sans-serif; --medium: "NHG Medium", "Inter Tight", Helvetica, Arial, sans-serif; }
+:root { color-scheme: light; --grey: #d1d1d1; --plum: #700745; --plum-dark: #540534; --sans: "NHG Roman", "Inter Tight", Helvetica, Arial, sans-serif; --medium: "NHG Medium", "Inter Tight", Helvetica, Arial, sans-serif; }
 body { background: #fff; color: #1d1f1c; font-family: var(--sans); }
 b { font-family: var(--medium); font-weight: 400; }
 a { color: inherit; text-decoration: none; }
 ul { list-style: none; }
 button { font: inherit; color: inherit; }
-:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--plum-dark); outline-offset: 2px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ---------- opening: white, stacked name and menu on top, chrome name along the bottom ---------- */
@@ -33,7 +33,7 @@ html { scroll-behavior: smooth; }
 .start[open] summary, .tab:active, .x:active { border-color: #737373 #f5f5f5 #f5f5f5 #737373; }
 .start ul { position: absolute; top: 42px; left: 0; min-width: 190px; padding: 4px; background: #dadada; border: 2px solid; border-color: #f5f5f5 #525252 #525252 #f5f5f5; }
 .start li a { display: block; padding: 9px 12px; }
-.start li a:hover, .start li a:focus-visible { background: var(--blue); color: #fff; }
+.start li a:hover, .start li a:focus-visible { background: var(--plum-dark); color: #fff; }
 .tabs { display: flex; gap: 6px; min-width: 0; }
 .tab { width: clamp(90px, 14vw, 200px); height: 34px; line-height: 29px; text-align: center; color: #6b6b6b; white-space: nowrap; }
 .tab:hover { color: #1d1f1c; }
@@ -44,7 +44,7 @@ html { scroll-behavior: smooth; }
 .title { width: min(100%, 440px); color: #232622; }
 .word { display: block; font: 400 104px/.8 "NHG Black", "Inter Tight", Helvetica, sans-serif; letter-spacing: -.055em; }
 .me { display: block; width: 100%; height: auto; margin-top: -17%; fill: currentColor; }
-.info h3 { font-family: var(--medium); font-weight: 400; letter-spacing: -.025em; color: #0000d6; font-size: clamp(28px, 2.9vw, 42px); line-height: 1.1; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .12em; margin: 24px 0 12px; transform: scaleY(1.12); transform-origin: bottom; }
+.info h3 { font-family: var(--medium); font-weight: 400; letter-spacing: -.025em; color: var(--plum); font-size: clamp(28px, 2.9vw, 42px); line-height: 1.1; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .12em; margin: 24px 0 12px; transform: scaleY(1.12); transform-origin: bottom; }
 .info .name { color: #e8749b; margin-top: 30px; text-decoration: none; }
 .bio { font-size: 17px; line-height: 1.45; max-width: 580px; }
 .skills { display: flex; flex-wrap: wrap; gap: 16px; }
@@ -58,7 +58,7 @@ dd b { display: block; font-size: 20px; }
 .windows { position: relative; padding: 28px 0 0; display: flow-root; }
 .win { background: var(--grey); border: 2px solid; border-color: #f1f1f1 #525252 #525252 #f1f1f1; box-shadow: 0 0 0 1px #8b8b8b; padding: 6px; }
 .win.closed { visibility: hidden; }
-.win-bar { display: flex; align-items: center; justify-content: space-between; height: 36px; padding: 0 4px 0 8px; background: var(--blue); color: #fff; user-select: none; }
+.win-bar { display: flex; align-items: center; justify-content: space-between; height: 36px; padding: 0 4px 0 8px; background: var(--plum-dark); color: #fff; user-select: none; }
 .windows .win-bar { cursor: grab; } .windows .win-bar:active { cursor: grabbing; }
 .win-bar h1, .win-bar h2, .win-bar h3 { font: 400 20px/1.1 var(--medium); letter-spacing: -.005em; }
 .x { width: 28px; height: 28px; padding: 0; display: grid; place-items: center; color: #111; }
@@ -70,7 +70,7 @@ dd b { display: block; font-size: 20px; }
 .socials { position: relative; z-index: 2; width: 66%; margin: -9% 0 0 34%; }
 .socials ul { padding: 16px 6px 12px; display: grid; gap: 6px; }
 .socials li a { display: flex; align-items: center; gap: 14px; padding: 6px; font: 400 20px/1.2 var(--sans); }
-.socials li a:hover { color: var(--blue); text-decoration: underline; }
+.socials li a:hover { color: var(--plum-dark); text-decoration: underline; }
 .socials svg { width: 28px; flex: none; }
 .socials .x svg { width: 16px; }
 
