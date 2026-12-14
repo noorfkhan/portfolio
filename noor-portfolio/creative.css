@@ -106,7 +106,7 @@ dd b { display: block; font-size: 20px; }
 /* ---------- contents page ---------- */
 .contents { flex: 1; background: #f9f9f9; overflow: hidden; padding: 10px 0 clamp(50px, 5vw, 90px); --maroon: #600c0b; }
 /* row of little picture windows, drifting sideways */
-.reel { display: flex; width: max-content; animation: reel 70s linear infinite; }
+.reel { display: flex; width: max-content; animation: reel 80s linear infinite; }
 .reel:hover { animation-play-state: paused; }
 .reel ul { display: flex; gap: 2vw; padding-right: 2vw; }
 .reel li { flex: none; width: clamp(132px, 10.1vw, 200px); margin: 2px 0 8px; border-radius: 3px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px #c9c9c9, 0 2px 4px rgba(0,0,0,.22); container-type: inline-size; }
@@ -115,10 +115,6 @@ dd b { display: block; font-size: 20px; }
 .mac-bar { position: relative; display: flex; align-items: center; gap: 2.2cqw; height: 5.6cqw; padding: 0 2.2cqw; background: linear-gradient(#ececec, #d2d2d2); }
 .mac-bar i { width: 3cqw; height: 3cqw; border-radius: 50%; background: #bdbdbd; }
 .mac-bar span { position: absolute; inset: 0; text-align: center; font: 500 3.6cqw/5.6cqw Helvetica, Arial, sans-serif; color: #333; }
-.word-tile { aspect-ratio: 1; padding: 27cqw 5cqw 0; background: #dedbdf; color: #111; font-family: "EB Garamond", Garamond, serif; }
-.word-tile b { display: block; font: 400 19.4cqw/1 "EB Garamond", Garamond, serif; letter-spacing: -.02em; white-space: nowrap; }
-.word-tile span { display: block; margin-top: 3cqw; font: 5cqw/1.2 Arial, sans-serif; } .word-tile i { font-family: "EB Garamond", Garamond, serif; }
-.word-tile p { margin-top: 5cqw; font-size: 4.9cqw; font-weight: 500; line-height: 1.06; }
 
 .masthead { width: min(40vw, 900px); margin: 1.1vw auto 0; line-height: 0; }
 .masthead svg { width: 100%; height: auto; overflow: visible; }
