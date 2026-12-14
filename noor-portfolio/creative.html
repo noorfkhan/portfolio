@@ -12,16 +12,25 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;900&family=Jersey+10&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="creative.css?v=5">
+<link rel="stylesheet" href="creative.css?v=6">
 </head>
 <body class="home">
 
-<!-- opening: soft grey gradient with the chrome name. The Start bar pushes the name up as you scroll (creative.js) -->
+<!-- opening: white page, stacked name and menu, chrome name along the bottom. The Start bar pushes the chrome name up as you scroll (creative.js) -->
 <header class="hero">
-  <h1><img src="media/creative-name.webp" width="1266" height="249" alt="NoorKhan" fetchpriority="high"></h1>
+  <div class="hero-top">
+  <p class="hero-logo">Noor<br>Khan</p>
+  <nav aria-label="Main">
+    <a href="creative.html" aria-current="page">home</a>
+    <a href="#about">about</a>
+    <a href="creative-contents.html">contents</a>
+    <a href="index.html" title="Back to the main portfolio">return</a>
+  </nav>
+  </div>
+  <h1><img src="media/creative-noor-khan.webp" width="3000" height="622" alt="Noor Khan" fetchpriority="high"></h1>
 </header>
 
-<main class="desktop">
+<main class="desktop" id="about">
   <div class="taskbar">
     <details class="start">
       <summary>Start</summary>
@@ -77,6 +86,6 @@
   <div class="dock" aria-label="Closed windows"></div>
 </main>
 
-<script src="creative.js?v=3"></script>
+<script src="creative.js?v=4"></script>
 </body>
 </html>

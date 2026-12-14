@@ -52,13 +52,16 @@
 
 // scrolling down: the Start bar touches the bottom of the chrome name and pushes it off the top
 (function () {
-  const name = document.querySelector('.hero h1'), bar = document.querySelector('.desktop');
+  const name = document.querySelector('.hero h1'), bar = document.querySelector('.desktop'), top = document.querySelector('.hero-top');
   if (!name) return;
   let queued = false;
   function draw() {
     queued = false;
     const gap = bar.getBoundingClientRect().top - (name.offsetTop + name.offsetHeight);
     name.style.transform = gap < 0 ? `translateY(${gap}px)` : '';
+    // and the name pushes the logo and menu up in turn
+    const over = name.offsetTop + Math.min(0, gap) - (top.offsetTop + top.offsetHeight);
+    top.style.transform = over < 0 ? `translateY(${over}px)` : '';
   }
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(draw); } }, { passive: true });
   addEventListener('resize', draw);
