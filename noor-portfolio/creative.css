@@ -69,7 +69,7 @@ dd b { display: block; font-size: 20px; }
 .win-photo img.star { width: 56%; height: auto; }
 .socials { position: relative; z-index: 2; width: 66%; margin: -9% 0 0 34%; }
 .socials ul { padding: 16px 6px 12px; display: grid; gap: 6px; }
-.socials li a { display: flex; align-items: center; gap: 14px; padding: 6px; font: 400 27px/1 var(--pixel); letter-spacing: .02em; }
+.socials li a { display: flex; align-items: center; gap: 14px; padding: 6px; font: 400 20px/1.2 var(--sans); }
 .socials li a:hover { color: var(--red); text-decoration: underline; }
 .socials svg { width: 28px; flex: none; }
 .socials .x svg { width: 16px; }
