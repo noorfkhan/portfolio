@@ -45,8 +45,7 @@ html { scroll-behavior: smooth; }
 .word { display: block; font: 400 104px/.8 "NHG Black", "Inter Tight", Helvetica, sans-serif; letter-spacing: -.055em; }
 .me { display: block; width: 100%; height: auto; margin-top: -17%; fill: currentColor; }
 .info h3 { font-family: var(--medium); font-weight: 400; letter-spacing: -.025em; color: #0000d6; font-size: clamp(28px, 2.9vw, 42px); line-height: 1.1; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .12em; margin: 22px 0 12px; }
-.info .name { color: #e8749b; margin-top: 26px; text-decoration: none; }
-.name svg { display: block; height: .735em; width: auto; fill: currentColor; } /* same letter height as SKILLS and EDUCATION */
+.info .name { color: #e8749b; margin-top: 26px; }
 .bio { font-size: 17px; line-height: 1.45; max-width: 580px; }
 .skills { display: flex; flex-wrap: wrap; gap: 16px; }
 .skills li { width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle, #ededed 0 56%, transparent 57%), conic-gradient(#6fb6c9, #31559b, #7a3fb0, #e0567a, #6fb6c9); box-shadow: 2px 3px 5px rgba(0,0,0,.28); }
