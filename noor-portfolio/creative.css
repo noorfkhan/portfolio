@@ -106,7 +106,7 @@ dd b { display: block; font-size: 20px; }
 /* ---------- contents page ---------- */
 .contents { flex: 1; background: #f9f9f9; overflow: hidden; padding: 10px 0 clamp(50px, 5vw, 90px); --maroon: #600c0b; }
 /* row of little picture windows, drifting sideways */
-.reel { display: flex; width: max-content; animation: reel 80s linear infinite; }
+.reel { display: flex; width: max-content; animation: reel 90s linear infinite; }
 .reel:hover { animation-play-state: paused; }
 .reel ul { display: flex; gap: 2vw; padding-right: 2vw; }
 .reel li { flex: none; width: clamp(132px, 10.1vw, 200px); margin: 2px 0 8px; border-radius: 3px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px #c9c9c9, 0 2px 4px rgba(0,0,0,.22); container-type: inline-size; }
