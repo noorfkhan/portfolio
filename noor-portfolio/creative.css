@@ -320,3 +320,36 @@ dd b { display: block; font-size: 20px; }
   .stat.summary { width: 88%; margin-top: -4cqw; } .stat.views { width: 66%; margin: -5cqw 0 0 auto; } .stat.followers { width: 66%; margin-top: -4cqw; z-index: 4; }
   .board .pointer { display: none; }
 }
+
+/* ---------- law, ethics, & news literacy page: after the "personal projects" reference, in hundredths of the page width ---------- */
+.ethics { container-type: inline-size; flex: 1; background: #fff; overflow: hidden; }
+.case { position: relative; height: 57.5cqw; }
+/* same pair of fonts as "about me!": drawn Pixelscript and the black grotesk */
+.case h1 { position: absolute; z-index: 1; left: 3cqw; top: 2.6cqw; color: #232622; display: grid; grid-template-columns: auto auto; justify-content: start; column-gap: 1.3cqw; align-items: end; }
+.case h1 .px { grid-column: 1 / 3; width: 38cqw; height: auto; fill: currentColor; }
+.case h1 span { font: 400 9.4cqw/.8 "NHG Black", "Inter Tight", Helvetica, sans-serif; letter-spacing: -.055em; margin-top: .5cqw; }
+.case h1 small { margin-bottom: 1.6cqw; padding: .35cqw .8cqw .5cqw; border: .22cqw solid currentColor; border-radius: 1.1cqw; text-align: center; font: 400 3cqw/.9 "NHG Black", "Inter Tight", Helvetica, sans-serif; letter-spacing: -.05em; }
+.case h1 small i { display: block; font: 400 .95cqw/1.15 var(--medium); letter-spacing: 0; }
+.glassy { position: absolute; left: 56.2cqw; top: 1.5cqw; width: 58.500cqw; }
+.glassy svg { display: block; width: 100%; height: auto; overflow: visible; }
+.glassy img { position: absolute; left: 3.636%; top: 2.127cqw; width: 60.606%; height: auto; border-radius: 50%; }
+.papers { position: absolute; left: 0; top: 22.4cqw; width: 58cqw; }
+.papers p { position: absolute; background: #d9d9d9; color: #1d1f1c; padding: 1.5cqw 1.4cqw 1.4cqw 1.6cqw; font-size: 1.08cqw; line-height: 1.3; box-shadow: 0 .15cqw .25cqw rgba(0,0,0,.28); }
+.papers p:nth-child(1) { left: 2.2cqw; top: .9cqw; width: 18.8cqw; min-height: 30.5cqw; padding-right: 2.3cqw; rotate: 3deg; }
+.papers p:nth-child(2) { left: 20cqw; top: 0; width: 21cqw; min-height: 32cqw; padding-right: 2.9cqw; }
+.papers p:nth-child(3) { left: 39cqw; top: 1.2cqw; width: 18.8cqw; min-height: 30.5cqw; rotate: -4deg; }
+.papers a { text-decoration: underline; text-underline-offset: .15em; } .papers a:hover { color: var(--plum); }
+.pin { position: absolute; width: 5cqw; height: auto; filter: drop-shadow(0 .15cqw .1cqw rgba(0,0,0,.25)); }
+.pin.a { left: 17.800cqw; top: .9cqw; rotate: -16deg; } .pin.b { left: 37.2cqw; top: .7cqw; rotate: 17deg; scale: -1 1; } .pin.c { left: 38.2cqw; top: 29.4cqw; rotate: -16deg; }
+@media (max-width: 1100px) {
+  .case { height: auto; padding: 26px 4cqw 44px; }
+  .case h1 { position: relative; left: auto; top: auto; column-gap: 3cqw; }
+  .case h1 .px { width: 74cqw; } .case h1 span { font-size: 18.4cqw; margin-top: 1cqw; } .case h1 small { font-size: 5.800cqw; margin-bottom: 3cqw; padding: .8cqw 1.600cqw 1cqw; border-width: 2px; border-radius: 2.200cqw; } .case h1 small i { font-size: 2.400cqw; }
+  .glassy { position: relative; left: auto; top: auto; width: 128cqw; height: 92cqw; margin: 24px 0 0 1cqw; }
+  .glassy img { top: 4.655cqw; }
+  .papers { position: relative; top: auto; width: 100%; margin-top: 30px; }
+  .papers p:nth-child(n) { position: relative; left: auto; top: auto; width: auto; min-height: 0; padding: 34px 22px 30px; font-size: clamp(16px, 2.400cqw, 21px); line-height: 1.42; box-shadow: 0 2px 4px rgba(0,0,0,.28); }
+  .papers p:nth-child(1) { rotate: 1.200deg; margin-right: 3cqw; } .papers p:nth-child(2) { margin: -4px 0 0 2cqw; } .papers p:nth-child(3) { rotate: -1.200deg; margin: 0 2cqw 0 0; }
+  .pin { width: clamp(64px, 11cqw, 100px); } .pin.b { display: none; }
+  .pin.a { position: absolute; left: auto; right: 12cqw; top: -8px; } .pin.c { left: 8cqw; top: auto; bottom: -6px; }
+}
