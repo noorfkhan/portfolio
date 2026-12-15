@@ -191,28 +191,39 @@ dd b { display: block; font-size: 20px; }
 }
 
 /* ---------- producing, leadership, & team building page: Aera Magazine ---------- */
-.lead { container-type: inline-size; flex: 1; background: #fff; overflow: hidden; }
-.lead img { display: block; height: auto; }
-/* tall narrow pink title: the black grotesk, stretched */
-.lead h1 { --tall: 1.75; margin: 1.6cqw 1.5cqw calc((var(--tall) - 1) * 4.15cqw + 1.2cqw); font: 400 4.6cqw/.9 "NHG Black", Helvetica, sans-serif; letter-spacing: -.038em; word-spacing: .07em; text-transform: uppercase; white-space: nowrap; color: #e8749b; transform: scaleY(var(--tall)); transform-origin: top; }
-.lead h1 b { font-family: "Inter Tight", Helvetica, sans-serif; font-weight: 900; } /* this cut of the grotesk has no "&" */
-.lead-top { position: relative; height: 43cqw; }
-.lead-top p { position: absolute; left: 19cqw; top: 0; width: 43cqw; color: var(--plum); font-size: 1.3cqw; line-height: 1.36; }
-.lead-face { position: absolute; right: 1.5cqw; top: 0; width: 30.5cqw; }
-/* little pictures stepping down the page; --u scales the whole staircase */
-.stairs { --u: 1cqw; position: absolute; left: 1.5cqw; top: 0; width: calc(var(--u) * 60.5); height: calc(var(--u) * 40); pointer-events: none; }
-.stairs img { position: absolute; }
-.s1 { left: 0; top: calc(var(--u) * .3); width: calc(var(--u) * 16); box-shadow: 0 0 0 1px #dcdcdc; }
-.s2 { left: calc(var(--u) * 14.5); top: calc(var(--u) * 19.8); width: calc(var(--u) * 16.6); }
-.s3 { left: calc(var(--u) * 30); top: calc(var(--u) * 22.6); width: calc(var(--u) * 18); }
+/* positions are measured from Noor's reference, in hundredths of the page width */
+.lead { container-type: inline-size; flex: 1; background: #fff; overflow: hidden; color: #e8749b; }
+.lead img { display: block; }
+/* same lettering as NOOR KHAN on the about page: medium grotesk, same pink, stretched 12% */
+.lead h1 { height: 14.6cqw; margin: 0 1.5cqw; padding-top: 1.1cqw; font: 400 6.6cqw/.9 var(--medium); letter-spacing: -.025em; word-spacing: .05em; text-transform: uppercase; white-space: nowrap; transform: scaleY(1.12); transform-origin: top; }
+.lead h1 .last { display: block; }
+.lead h1 b { font: 500 1em/.5 "Inter Tight", Helvetica, sans-serif; -webkit-text-stroke: .025em currentColor; } /* this cut of the grotesk has no "&" */
+.lead-top { position: relative; height: 49.6cqw; }
+.stairs { --u: 1cqw; position: absolute; inset: 0; }
+.pic { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
+.p1 { --x: 1.5; --y: 1.7; --w: 18.2; aspect-ratio: 4 / 3; }
+.p2 { --x: 4.6; --y: 17.7; --w: 10.3; }
+.p3 { --x: 13.4; --y: 14.9; --w: 10.3; }
+.p4 { --x: 19.9; --y: 24.7; --w: 10.3; }
+.p5 { --x: 27.9; --y: 12.8; --w: 10.3; }
+.p6 { --x: 36.2; --y: 23; --w: 10.3; }
+.p7 { --x: 44.5; --y: 28.7; --w: 10.3; }
+.p8 { --x: 57.4; --y: 32.3; --w: 7.6; }
+.blank { background: #dcdcdc; } .p4.blank, .p7.blank { background: #cbcbcb; }
+.logo { background: #e6e6e6; } .logo img { position: absolute; left: 3%; top: 50%; width: 80%; height: auto; translate: 0 -50%; mix-blend-mode: multiply; }
+.lead .blurb { position: absolute; left: 17.4cqw; top: 1.7cqw; width: 30.5cqw; font: 400 1.5cqw/1.2 var(--medium); letter-spacing: -.01em; text-transform: uppercase; }
+.lead .rest { position: absolute; left: 49.4cqw; top: 1.7cqw; width: 17cqw; font: 400 1.09cqw/1.28 var(--medium); }
+.lead-face { position: absolute; left: 67.5cqw; top: 1.7cqw; width: 30.8cqw; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
 .lead-pair { display: grid; grid-template-columns: 1fr 1fr; }
-.lead-pair img { width: 100%; }
-@media (max-width: 900px) {
-  .lead h1 { --tall: 1.5; margin: 22px 4cqw calc((var(--tall) - 1) * 30cqw + 24px); font-size: 11.1cqw; }
+.lead-pair img { width: 100%; height: auto; }
+@media (max-width: 1100px) {
+  .lead h1 { height: auto; margin: 20px 4cqw 0; padding: 0; font-size: 11.4cqw; line-height: .9; }
   .lead h1 span { display: block; }
-  .lead-top { height: auto; padding: 0 4cqw 30px; display: grid; gap: 26px; }
-  .lead-top p { position: static; width: auto; font-size: 17px; line-height: 1.42; }
-  .lead-face { position: static; width: 100%; }
-  .stairs { position: relative; left: 0; width: 100%; height: 60cqw; }
-  .s1 { width: 38cqw; top: 0; } .s2 { left: 25cqw; top: 16.5cqw; width: 34.5cqw; } .s3 { left: 55cqw; top: 8cqw; width: 37cqw; }
+  .lead-top { height: auto; padding: 8cqw 4cqw 30px; display: flex; flex-direction: column; gap: 24px; }
+  .lead .blurb, .lead .rest, .lead-face { position: static; width: 100%; }
+  .lead .blurb { order: -1; font-size: clamp(18px, 3.2cqw, 28px); }
+  .lead .rest { font-size: clamp(17px, 2.4cqw, 21px); line-height: 1.4; }
+  .stairs { --u: 1.555cqw; position: relative; inset: auto; width: 92cqw; height: calc(41.2 * var(--u)); margin-left: calc(-1.5 * var(--u)); }
+  .pic { top: calc((var(--y) - 1.7) * var(--u)); }
+  .p8 { --x: 52.9; --y: 17.2; }
 }
