@@ -145,3 +145,6 @@
     if (outside || e.target.closest('.x')) win.close();
   });
 })();
+
+// clips that play by themselves hold still for visitors who prefer reduced motion
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('video[autoplay]').forEach(v => { v.autoplay = false; v.pause(); });

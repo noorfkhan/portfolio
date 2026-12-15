@@ -162,3 +162,30 @@ dd b { display: block; font-size: 20px; }
 }
 @media (max-width: 600px) { .folders { grid-template-columns: minmax(0, max-content); gap: 20px; } }
 @media (prefers-reduced-motion: reduce) { .reel { animation: none; } .folder { transition: none; } }
+
+/* ---------- camera & audio page: laid out like a magazine spread, sized to the page width ---------- */
+.spread { flex: 1; display: grid; align-items: center; background: #fff; overflow: hidden; }
+.collage { container-type: inline-size; position: relative; width: 100%; height: 46vw; }
+.collage h1 { position: absolute; left: 4cqw; top: 1.4cqw; width: 45cqw; line-height: 0; }
+.collage h1 svg { width: 100%; height: auto; overflow: visible; }
+.cam { position: absolute; left: 3cqw; top: 10.4cqw; width: 58cqw; }
+.cam-body { display: block; position: relative; width: 100%; height: auto; }
+.cam p { position: absolute; left: 9.4%; top: 13%; width: 59.4%; height: 78.6%; display: grid; align-content: center; padding: 0 1.5cqw; text-align: center; font-size: 1.28cqw; line-height: 1.42; }
+.clip { container-type: inline-size; position: absolute; z-index: 2; border-radius: 3px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px #c9c9c9, 0 3px 10px rgba(0,0,0,.26); }
+.clip video { display: block; width: 100%; height: auto; }
+.clip.blue { left: 62.8cqw; top: 3cqw; width: 16.5cqw; }
+.clip.pink { left: 62cqw; top: 15.8cqw; width: 21.5cqw; z-index: 3; }
+.mics { position: absolute; z-index: 4; right: 0; top: 8cqw; width: 20cqw; height: auto; pointer-events: none; }
+@media (max-width: 1100px) {
+  /* narrow screens: the camera plays the clip, and the words sit under it at a readable size */
+  .collage { height: auto; max-width: 680px; margin: 0 auto; padding: 5vw 0 0; }
+  .collage h1 { position: static; width: 84cqw; margin: 18px auto 14px; }
+  .cam { position: relative; left: 0; top: 0; width: 92cqw; margin: 0 auto; }
+  .cam-body { z-index: 1; }
+  .clip.pink { left: 8.4cqw; top: 6.6cqw; width: 55.2cqw; height: 42.4cqw; z-index: 0; border-radius: 2cqw; box-shadow: none; }
+  .clip.pink .mac-bar { display: none; }
+  .clip.pink video { height: 100%; object-fit: cover; }
+  .cam p { position: static; display: block; width: auto; height: auto; padding: 22px 4px 0; text-align: left; font-size: 17px; line-height: 1.42; }
+  .clip.blue { position: relative; left: 4cqw; top: 0; width: 45cqw; margin: 30px 0 44px; }
+  .mics { top: auto; bottom: 30px; width: 43cqw; }
+}
