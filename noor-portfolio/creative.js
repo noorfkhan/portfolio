@@ -158,3 +158,15 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelect
     win.addEventListener('close', () => video.pause());
   });
 })();
+
+// social media page: clicking an analytics card opens it bigger
+(function () {
+  const win = document.querySelector('.zoom');
+  if (!win) return;
+  const big = win.querySelector('img');
+  document.querySelectorAll('[data-zoom]').forEach(b => b.addEventListener('click', () => {
+    big.src = b.dataset.zoom; big.alt = b.querySelector('img').alt;
+    win.showModal();
+  }));
+  win.addEventListener('click', e => { if (e.target === win || e.target.closest('.x')) win.close(); });
+})();

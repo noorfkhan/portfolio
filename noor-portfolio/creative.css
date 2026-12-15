@@ -273,3 +273,50 @@ dd b { display: block; font-size: 20px; }
   .pointer { display: none; }
   .volume { position: static; order: 3; width: clamp(110px, 24cqw, 190px); border-radius: 14px; margin-top: 40px; }
 }
+
+/* ---------- web, social media, & audience engagement page: after Noor's marketing page, in hundredths of the page width ---------- */
+.social { container-type: inline-size; flex: 1; display: grid; align-items: center; background: #f8f8f8; overflow: hidden; }
+.sheet { position: relative; width: 94.4cqw; margin: 1.6cqw auto; border: max(2px, .18cqw) solid #000; }
+.sheet header { position: relative; display: flex; align-items: center; justify-content: center; height: 7cqw; margin: 0 1.6cqw; border-bottom: 1.5px solid #222; }
+.sheet h1 { --k: calc(70cqw / 2082); display: flex; gap: calc(38.5 * var(--k)); line-height: 0; }
+.sheet h1 svg { width: calc(var(--w) * var(--k)); height: auto; }
+.burger { position: absolute; left: .9cqw; width: 2cqw; line-height: 0; } .burger::after { content: ""; position: absolute; inset: -14px; }
+.burger svg, .glass { fill: none; stroke: #000; stroke-width: 3.500; } .burger svg { width: 100%; }
+.glass { position: absolute; right: 1.2cqw; width: 2.1cqw; }
+.board { position: relative; height: 38.5cqw; }
+.board img { display: block; width: 100%; height: auto; }
+.imac { position: absolute; left: 1.6cqw; top: 4.6cqw; width: 34cqw; }
+.imac > img:first-child { mix-blend-mode: multiply; }
+.imac .screen { position: absolute; left: 4.28%; top: 5.36%; width: 91.4%; height: 64.3%; object-fit: cover; }
+.stat { position: absolute; padding: 0; border: 1px solid #8a8a8a; background: #fff; cursor: pointer; transition: transform .2s ease; }
+.stat:hover { transform: translateY(-4px); }
+.stat.summary { left: 32.4cqw; top: 2.2cqw; width: 18cqw; z-index: 1; }
+.stat.views { left: 42.4cqw; top: 13.2cqw; width: 15cqw; z-index: 3; }
+.stat.followers { left: 29.2cqw; top: 22cqw; width: 15cqw; z-index: 2; }
+.board .pointer { left: 52.5cqw; top: 30.4cqw; z-index: 4; }
+.thread { position: absolute; right: 1.6cqw; top: 2.2cqw; width: 33.4cqw; padding: 1.7cqw 2.2cqw 1.5cqw 4.4cqw; background: #fff; color: #111; }
+.thread b { font-family: var(--sans); font-size: 1.25cqw; line-height: 1.2; }
+.thread p { margin-top: .3cqw; font-size: 1.14cqw; line-height: 1.37; }
+.thread::before { content: ""; position: absolute; left: 2.5cqw; top: 5cqw; bottom: 3.9cqw; width: 2px; border-radius: 2px; background: #e4e4e4; }
+.face, .dot { position: absolute; left: 1.4cqw; top: 1.7cqw; width: 2.300cqw; aspect-ratio: 1; border-radius: 50%; border: 1.5px solid #d9d2d4; background: #fcf8f9; }
+.dot { left: 2.05cqw; top: auto; bottom: 1.65cqw; width: 1.05cqw; }
+.cross { position: absolute; right: 1.1cqw; top: 2.2cqw; width: .75cqw; stroke: #999; fill: none; stroke-width: 1.300; }
+.kit { display: block; width: 17.3cqw; margin-top: 1.1cqw; }
+.add { display: block; margin-top: 1.2cqw; color: #9c9c9c; font-size: 1.1cqw; line-height: 1.2; }
+.zoom { width: min(720px, calc(100vw - 24px), calc((100svh - 80px) * 1.03)); }
+.zoom img { display: block; width: 100%; height: auto; margin-top: 6px; }
+@media (max-width: 1000px) {
+  .sheet { width: auto; margin: 14px; }
+  .sheet header { height: auto; margin: 0 14px; padding: 18px 0 16px; justify-content: center; }
+  .sheet h1 { --k: calc(64cqw / 1170); flex-direction: column; align-items: center; gap: 1.6cqw; }
+  .burger { left: 2px; width: clamp(20px, 4cqw, 34px); } .glass { right: 2px; width: clamp(21px, 4.200cqw, 36px); }
+  .board { height: auto; padding: 22px 14px 18px; }
+  .imac { display: block; position: relative; left: auto; top: auto; width: 100%; max-width: 620px; margin: 0 auto; }
+  .thread { position: relative; right: auto; top: auto; width: 100%; margin-top: 26px; padding: 20px 18px 18px 58px; }
+  .thread b { font-size: 17px; } .thread p { margin-top: 3px; font-size: clamp(16px, 2.300cqw, 20px); line-height: 1.42; }
+  .face { left: 14px; top: 20px; width: 32px; } .thread::before { left: 29px; top: 62px; bottom: 46px; } .dot { left: 23px; bottom: 20px; width: 14px; }
+  .cross { right: 14px; top: 20px; width: 11px; } .kit { width: min(100%, 270px); margin-top: 16px; } .add { margin-top: 16px; font-size: 16px; }
+  .stat { position: relative; left: auto !important; top: auto !important; display: block; }
+  .stat.summary { width: 88%; margin-top: -4cqw; } .stat.views { width: 66%; margin: -5cqw 0 0 auto; } .stat.followers { width: 66%; margin-top: -4cqw; z-index: 4; }
+  .board .pointer { display: none; }
+}
