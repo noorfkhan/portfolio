@@ -148,3 +148,13 @@
 
 // clips that play by themselves hold still for visitors who prefer reduced motion
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('video[autoplay]').forEach(v => { v.autoplay = false; v.pause(); });
+
+// editing page: the video folders open a player window, and closing it stops the video
+(function () {
+  document.querySelectorAll('[data-plays]').forEach(b => {
+    const win = document.getElementById(b.dataset.plays), video = win.querySelector('video');
+    b.addEventListener('click', () => { win.showModal(); video.play().catch(() => {}); });
+    win.addEventListener('click', e => { if (e.target === win || e.target.closest('.x')) win.close(); });
+    win.addEventListener('close', () => video.pause());
+  });
+})();
