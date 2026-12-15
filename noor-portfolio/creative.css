@@ -231,7 +231,7 @@ dd b { display: block; font-size: 20px; }
 /* ---------- video editing & post-production page: positions follow Noor's mockup, in hundredths of the page width ---------- */
 .cutting { container-type: inline-size; flex: 1; display: grid; align-items: center; background: #fff; overflow: hidden; }
 .cut { position: relative; height: 50cqw; }
-.cut h1 { position: absolute; z-index: 3; left: 39.5cqw; top: 26.6cqw; width: 32cqw; line-height: 0; pointer-events: none; }
+.cut h1 { position: absolute; z-index: 3; left: 39.5cqw; top: 20.5cqw; width: 32cqw; line-height: 0; pointer-events: none; }
 .cut h1 svg { width: 100%; height: auto; fill: #6f0013; }
 .reels { position: absolute; left: 1.6cqw; top: 8.5cqw; width: 13cqw; display: grid; gap: 3.2cqw; }
 .reels button { display: grid; justify-items: center; gap: 1.2cqw; width: 100%; border: 0; background: none; cursor: pointer; }
@@ -248,10 +248,10 @@ dd b { display: block; font-size: 20px; }
 .booth-bar i + i { left: calc(19.500 * var(--b)); background: #f4d08d; } .booth-bar i + i + i { left: calc(34 * var(--b)); background: #47bb6a; }
 .booth-bar span { font-size: calc(9.500 * var(--b)); line-height: calc(16.500 * var(--b)); color: #4a4a4a; }
 .booth-screen { height: calc(298 * var(--b)); background: #fff; border: 1px solid #bdbdbd; border-width: 0 1px; }
-.booth-screen p { height: 100%; padding: 1.3cqw 1.7cqw 0 2cqw; color: #111; font-size: 1.42cqw; line-height: 1.38; }
+.booth-screen p { height: 100%; padding: 1.3cqw 1.7cqw 0 2cqw; color: #111; font-size: 1.46cqw; line-height: 1.34; }
 .keep { white-space: nowrap; }
-/* leaves room for the word, so the text wraps around it */
-.booth-screen p::before { content: ""; float: left; width: 19.6cqw; height: 100%; shape-outside: inset(17.6cqw 0 0 0); }
+/* follows the right edge of the word pixel by pixel, so each line starts where the letters end. it must match the h1 position above */
+.booth-screen p::before { content: ""; float: left; width: 19.40cqw; height: 100%; shape-outside: polygon(0 12.06cqw, 0 12.06cqw, 0 13.41cqw, 8.58cqw 13.41cqw, 8.58cqw 14.31cqw, 4.98cqw 14.31cqw, 4.98cqw 14.76cqw, 18.95cqw 14.76cqw, 18.95cqw 15.21cqw, 18.50cqw 15.21cqw, 18.50cqw 15.67cqw, 18.05cqw 15.67cqw, 18.05cqw 16.12cqw, 19.40cqw 16.12cqw, 19.40cqw 16.57cqw, 18.95cqw 16.57cqw, 18.95cqw 17.47cqw, 18.50cqw 17.47cqw, 18.50cqw 18.37cqw, 18.05cqw 18.37cqw, 18.05cqw 18.82cqw, 17.60cqw 18.82cqw, 17.60cqw 19.27cqw, 16.70cqw 19.27cqw, 16.70cqw 20.17cqw, 16.25cqw 20.17cqw, 16.25cqw 20.62cqw, 15.79cqw 20.62cqw, 15.79cqw 21.07cqw, 15.34cqw 21.07cqw, 15.34cqw 21.52cqw, 0 21.52cqw); }
 .booth-strip { display: grid; grid-template-columns: repeat(7, 1fr) .84fr; gap: calc(2 * var(--b)); height: calc(44 * var(--b)); padding: calc(1.500 * var(--b)) calc(3 * var(--b)); background: #a3a3a3; }
 .booth-strip i { background: linear-gradient(#d4d4d4, #e4e4e7 45%, #e4e4e4 60%, #d3d3d3); }
 .booth-tools { position: relative; height: calc(44 * var(--b)); }
