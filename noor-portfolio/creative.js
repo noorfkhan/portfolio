@@ -79,3 +79,66 @@
   }));
   win.addEventListener('click', e => { if (e.target === win || e.target.closest('.x')) win.close(); });
 })();
+
+// before & after clip: both cuts are stacked in one video, so they always stay in step.
+// the canvas shows the top half (before) left of the bar and the bottom half (after) right of it.
+// the cuts only differ for the first 0.3 seconds, so it rests on the first frame until play is pressed.
+(function () {
+  const win = document.querySelector('#compare');
+  if (!win) return;
+  const stage = win.querySelector('.stage'), canvas = win.querySelector('canvas'), ctx = canvas.getContext('2d');
+  const range = win.querySelector('input'), video = win.querySelector('video'), play = win.querySelector('.play');
+  const bar = win.querySelector('.track i'), tags = win.querySelectorAll('.tag'), still = new Image();
+  const W = canvas.width, H = canvas.height;
+  let at = 50, started = false;
+
+  function draw() {
+    const src = started && video.readyState > 1 ? video : still, x = Math.round(W * at / 100);
+    if (src === still && !(still.complete && still.naturalWidth)) return;
+    if (x > 0) ctx.drawImage(src, 0, 0, x, H, 0, 0, x, H);
+    if (x < W) ctx.drawImage(src, x, H, W - x, H, x, 0, W - x, H);
+    const done = started && video.duration ? video.currentTime / video.duration : 0;
+    bar.style.clipPath = `inset(0 ${100 - done * 100}% 0 0)`;
+  }
+  function slide(v) {
+    at = Math.max(0, Math.min(100, v));
+    range.value = at;
+    range.setAttribute('aria-valuetext', `${Math.round(at)}% before, ${100 - Math.round(at)}% after`);
+    stage.style.setProperty('--at', at + '%');
+    const w = stage.clientWidth, px = w * at / 100;
+    tags.forEach((t, i) => t.classList.toggle('off', (i ? w - px : px) < t.offsetWidth + 16));
+    draw();
+  }
+  function loop() { draw(); if (!video.paused && !video.ended) requestAnimationFrame(loop); }
+  function rest() { video.pause(); started = false; if (video.readyState) video.currentTime = 0; draw(); }
+
+  still.onload = draw;
+  document.querySelector('[data-opens="compare"]').addEventListener('click', () => {
+    if (!still.src) { still.src = video.dataset.poster; video.src = video.dataset.src; video.preload = 'auto'; }
+    win.showModal(); win.scrollTop = 0; slide(50);
+  });
+  range.addEventListener('input', () => slide(+range.value));
+  addEventListener('resize', () => { if (win.open) slide(at); });
+
+  let dragging = false;
+  const follow = e => { const b = canvas.getBoundingClientRect(); slide((e.clientX - b.left) / b.width * 100); };
+  stage.addEventListener('pointerdown', e => {
+    if (e.button) return;
+    dragging = true; stage.setPointerCapture(e.pointerId); follow(e);
+    e.preventDefault(); range.focus({ preventScroll: true, focusVisible: false });
+  });
+  stage.addEventListener('pointermove', e => { if (dragging) follow(e); });
+  ['pointerup', 'pointercancel'].forEach(n => stage.addEventListener(n, () => { dragging = false; }));
+
+  play.addEventListener('click', () => { if (video.paused) video.play().catch(() => {}); else video.pause(); });
+  video.addEventListener('play', () => { play.textContent = 'pause'; });
+  video.addEventListener('playing', () => { started = true; loop(); });
+  video.addEventListener('pause', () => { play.textContent = 'play'; draw(); });
+  video.addEventListener('ended', rest); // back to the first frame, where the two cuts differ
+  win.addEventListener('close', rest);
+  win.addEventListener('click', e => {
+    const b = win.getBoundingClientRect();
+    const outside = e.target === win && (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom);
+    if (outside || e.target.closest('.x')) win.close();
+  });
+})();

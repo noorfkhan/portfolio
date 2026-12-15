@@ -137,6 +137,23 @@ dd b { display: block; font-size: 20px; }
 .soon .win-bar h2 { text-transform: uppercase; font-size: 18px; line-height: 1.1; }
 .soon .x { flex: none; }
 
+/* before & after clip: drag the bar across the video */
+.compare { width: min(860px, calc(100vw - 32px), max(300px, calc((100svh - 350px) * 1.54))); max-height: calc(100svh - 20px); overflow-y: auto; overscroll-behavior: contain; }
+.stage { --at: 50%; position: relative; margin-top: 6px; border: 2px solid; border-color: #737373 #f5f5f5 #f5f5f5 #737373; background: #000; overflow: hidden; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.stage canvas { display: block; width: 100%; height: auto; aspect-ratio: 1280 / 832; }
+.stage input { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.split { position: absolute; top: 0; bottom: 0; left: var(--at); width: 4px; margin-left: -2px; background: linear-gradient(90deg, #f5f5f5, #d1d1d1 50%, #737373); pointer-events: none; }
+.split svg { position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: 40px; height: 32px; padding: 9px 8px; border: 2px solid; border-color: #f5f5f5 #737373 #737373 #f5f5f5; background: #dadada; fill: #111; }
+.stage input:focus-visible ~ .split svg { outline: 2px solid var(--plum-dark); outline-offset: 1px; }
+.tag { position: absolute; top: 10px; left: 10px; padding: 3px 9px 4px; background: var(--plum-dark); color: #fff; font: 400 15px/1.2 var(--medium); pointer-events: none; transition: opacity .15s; }
+.tag + .tag { left: auto; right: 10px; }
+.tag.off { opacity: 0; }
+.player { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.player .play { flex: none; width: 84px; height: 32px; padding: 0; font-size: 16px; text-align: center; color: #111; }
+.track { flex: 1; height: 20px; padding: 2px; border: 2px solid; border-color: #737373 #f5f5f5 #f5f5f5 #737373; background: #fff; }
+.track i { display: block; height: 100%; width: 100%; background: repeating-linear-gradient(90deg, var(--plum) 0 9px, transparent 9px 11px); clip-path: inset(0 100% 0 0); }
+.soon.compare p { padding: 14px 8px 12px; text-align: left; font-size: 16px; line-height: 1.35; }
+
 @media (max-width: 900px) {
   .reel ul { gap: 16px; padding-right: 16px; }
   .masthead { width: min(84vw, 560px); margin-top: 20px; }

@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="creative.css?v=22">
+<link rel="stylesheet" href="creative.css?v=23">
 </head>
 <body>
 
@@ -87,7 +87,7 @@
       <li><button type="button" data-soon="web, social media, &amp; audience engagement"><svg class="folder" viewBox="0 0 120 100" aria-hidden="true"><use href="#folder"/></svg><span><b aria-hidden="true">OO5</b>web, social media, &amp; audience engagement</span></button></li>
       <li><button type="button" data-soon="law, ethics, &amp; news literacy"><svg class="folder" viewBox="0 0 120 100" aria-hidden="true"><use href="#folder"/></svg><span><b aria-hidden="true">OO6</b>law, ethics, &amp; news literacy</span></button></li>
       <li><button type="button" data-soon="major reflection"><svg class="folder" viewBox="0 0 120 100" aria-hidden="true"><use href="#folder"/></svg><span><b aria-hidden="true">OO7</b>major reflection</span></button></li>
-      <li><button type="button" data-soon="before &amp; after clip"><svg class="folder" viewBox="0 0 120 100" aria-hidden="true"><use href="#folder"/></svg><span><b aria-hidden="true">OO8</b>before &amp; after clip</span></button></li>
+      <li><button type="button" data-opens="compare"><svg class="folder" viewBox="0 0 120 100" aria-hidden="true"><use href="#folder"/></svg><span><b aria-hidden="true">OO8</b>before &amp; after clip</span></button></li>
       <li><a href="https://infocusnews.tv/staff_name/noor-khan/" target="_blank" rel="noopener"><svg class="folder" viewBox="0 0 120 100" aria-hidden="true"><use href="#folder"/></svg><span><b aria-hidden="true">OO9</b>staff bio page</span></a></li>
     </ol>
   </div>
@@ -95,8 +95,21 @@
     <div class="win-bar"><h2 id="soon-title"></h2><button class="x" type="button" aria-label="Close window"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1 9 9M9 1 1 9"/></svg></button></div>
     <p>coming soon</p>
   </dialog>
+  <!-- before & after clip: one video holds both cuts, before on top and after below -->
+  <dialog class="win soon compare" id="compare" aria-labelledby="compare-title">
+    <div class="win-bar"><h2 id="compare-title">before &amp; after clip</h2><button class="x" type="button" aria-label="Close window"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1 9 9M9 1 1 9"/></svg></button></div>
+    <div class="stage">
+      <canvas width="1280" height="832" role="img" aria-label="The opening of Cars &amp; Croissants. Before: the first shot sits inside a black frame. After: the shot fills the screen."></canvas>
+      <input type="range" min="0" max="100" value="50" aria-label="Slide between before and after" autofocus>
+      <span class="tag">before</span><span class="tag">after</span>
+      <i class="split" aria-hidden="true"><svg viewBox="0 0 20 10"><path d="M6 0v10L0 5zM14 0v10l6-5z"/></svg></i>
+      <video muted playsinline preload="none" data-src="media/cars-croissants-before-after.mp4" data-poster="media/cars-croissants-before-after.jpg" hidden></video>
+    </div>
+    <div class="player"><button class="tab play" type="button">play</button><span class="track" aria-hidden="true"><i></i></span></div>
+    <p>For my before-and-after comparison, I chose the opening of my Cars &amp; Croissants package, comparing my third and fourth cuts. Based on feedback, I removed the black frame at the beginning and made a stylistic adjustment to the opening. Although the original decision was intentional, receiving similar feedback from multiple people made me reconsider how the sequence would be received by an audience. This taught me that while maintaining creative direction is important, effective storytelling also requires balancing personal artistic choices with audience engagement and remaining receptive to recurring feedback.</p>
+  </dialog>
 </main>
 
-<script src="creative.js?v=5"></script>
+<script src="creative.js?v=6"></script>
 </body>
 </html>
