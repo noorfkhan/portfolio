@@ -201,7 +201,7 @@ dd b { display: block; font-size: 20px; }
 .lead-top { position: relative; height: 49.6cqw; }
 .stairs { --u: 1cqw; position: absolute; inset: 0; }
 .pic { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
-.p1 { --x: 1.5; --y: 1.7; --w: 18.2; aspect-ratio: 4 / 3; }
+.p1 { --x: 1.5; --y: 1.7; --w: 18.2; aspect-ratio: 4 / 3; object-position: 50% 66%; }
 .p2 { --x: 4.6; --y: 17.7; --w: 10.3; }
 .p3 { --x: 13.4; --y: 14.9; --w: 10.3; }
 .p4 { --x: 19.9; --y: 24.7; --w: 10.3; }
@@ -209,8 +209,7 @@ dd b { display: block; font-size: 20px; }
 .p6 { --x: 36.2; --y: 23; --w: 10.3; }
 .p7 { --x: 44.5; --y: 28.7; --w: 10.3; }
 .p8 { --x: 57.4; --y: 32.3; --w: 7.6; }
-.logo { background: #e6e6e6; } .logo img { position: absolute; left: 3%; top: 50%; width: 80%; height: auto; translate: 0 -50%; mix-blend-mode: multiply; }
-.lead .blurb { position: absolute; left: 17.4cqw; top: 1.7cqw; width: 30.5cqw; font: 400 1.5cqw/1.2 var(--medium); letter-spacing: -.01em; text-transform: uppercase; }
+.lead .blurb { position: absolute; left: 20.8cqw; top: 1.7cqw; width: 27.4cqw; font: 400 1.5cqw/1.2 var(--medium); letter-spacing: -.01em; text-transform: uppercase; }
 .lead .rest { position: absolute; left: 49.4cqw; top: 1.7cqw; width: 17cqw; font: 400 1.09cqw/1.28 var(--medium); }
 .lead-face { position: absolute; left: 67.5cqw; top: 1.7cqw; width: 30.8cqw; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
 .lead-pair { display: grid; grid-template-columns: 1fr 1fr; }
