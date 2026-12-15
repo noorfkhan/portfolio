@@ -82,7 +82,7 @@
 
 // before & after clip: both cuts are stacked in one video, so they always stay in step.
 // the canvas shows the top half (before) left of the bar and the bottom half (after) right of it.
-// the cuts only differ for the first 0.3 seconds, so it holds the first frame for a second, plays by itself, then returns to that frame.
+// the cuts only differ for the first 0.3 seconds, so it holds the first frame for a second, plays by itself, and loops back to that frame.
 (function () {
   const win = document.querySelector('#compare');
   if (!win) return;
@@ -112,11 +112,13 @@
   function loop() { draw(); if (!video.paused && !video.ended) requestAnimationFrame(loop); }
   function rest() { clearTimeout(hold); video.pause(); started = false; if (video.readyState) video.currentTime = 0; draw(); }
 
+  function soon() { hold = setTimeout(() => video.play().catch(() => {}), 1000); }
+
   still.onload = draw;
   document.querySelector('[data-opens="compare"]').addEventListener('click', () => {
     if (!still.src) { still.src = video.dataset.poster; video.src = video.dataset.src; video.preload = 'auto'; }
     win.showModal(); win.scrollTop = 0; slide(50);
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) hold = setTimeout(() => video.play().catch(() => {}), 1000);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) soon();
   });
   range.addEventListener('input', () => slide(+range.value));
   addEventListener('resize', () => { if (win.open) slide(at); });
@@ -135,7 +137,7 @@
   video.addEventListener('play', () => { play.textContent = 'pause'; });
   video.addEventListener('playing', () => { started = true; loop(); });
   video.addEventListener('pause', () => { play.textContent = 'play'; draw(); });
-  video.addEventListener('ended', rest); // back to the first frame, where the two cuts differ
+  video.addEventListener('ended', () => { rest(); soon(); }); // loop, holding the first frame, where the two cuts differ
   win.addEventListener('close', rest);
   win.addEventListener('click', e => {
     const b = win.getBoundingClientRect();
