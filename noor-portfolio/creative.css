@@ -209,7 +209,6 @@ dd b { display: block; font-size: 20px; }
 .p6 { --x: 36.2; --y: 23; --w: 10.3; }
 .p7 { --x: 44.5; --y: 28.7; --w: 10.3; }
 .p8 { --x: 57.4; --y: 32.3; --w: 7.6; }
-.blank { background: #dcdcdc; } .p4.blank, .p7.blank { background: #cbcbcb; }
 .logo { background: #e6e6e6; } .logo img { position: absolute; left: 3%; top: 50%; width: 80%; height: auto; translate: 0 -50%; mix-blend-mode: multiply; }
 .lead .blurb { position: absolute; left: 17.4cqw; top: 1.7cqw; width: 30.5cqw; font: 400 1.5cqw/1.2 var(--medium); letter-spacing: -.01em; text-transform: uppercase; }
 .lead .rest { position: absolute; left: 49.4cqw; top: 1.7cqw; width: 17cqw; font: 400 1.09cqw/1.28 var(--medium); }
