@@ -82,7 +82,7 @@
 
 // before & after clip: both cuts are stacked in one video, so they always stay in step.
 // the canvas shows the top half (before) left of the bar and the bottom half (after) right of it.
-// the cuts only differ for the first 0.3 seconds, so it rests on the first frame until play is pressed.
+// the cuts only differ for the first 0.3 seconds, so it holds the first frame for a second, plays by itself, then returns to that frame.
 (function () {
   const win = document.querySelector('#compare');
   if (!win) return;
@@ -90,7 +90,7 @@
   const range = win.querySelector('input'), video = win.querySelector('video'), play = win.querySelector('.play');
   const bar = win.querySelector('.track i'), tags = win.querySelectorAll('.tag'), still = new Image();
   const W = canvas.width, H = canvas.height;
-  let at = 50, started = false;
+  let at = 50, started = false, hold;
 
   function draw() {
     const src = started && video.readyState > 1 ? video : still, x = Math.round(W * at / 100);
@@ -110,12 +110,13 @@
     draw();
   }
   function loop() { draw(); if (!video.paused && !video.ended) requestAnimationFrame(loop); }
-  function rest() { video.pause(); started = false; if (video.readyState) video.currentTime = 0; draw(); }
+  function rest() { clearTimeout(hold); video.pause(); started = false; if (video.readyState) video.currentTime = 0; draw(); }
 
   still.onload = draw;
   document.querySelector('[data-opens="compare"]').addEventListener('click', () => {
     if (!still.src) { still.src = video.dataset.poster; video.src = video.dataset.src; video.preload = 'auto'; }
     win.showModal(); win.scrollTop = 0; slide(50);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) hold = setTimeout(() => video.play().catch(() => {}), 1000);
   });
   range.addEventListener('input', () => slide(+range.value));
   addEventListener('resize', () => { if (win.open) slide(at); });
@@ -130,7 +131,7 @@
   stage.addEventListener('pointermove', e => { if (dragging) follow(e); });
   ['pointerup', 'pointercancel'].forEach(n => stage.addEventListener(n, () => { dragging = false; }));
 
-  play.addEventListener('click', () => { if (video.paused) video.play().catch(() => {}); else video.pause(); });
+  play.addEventListener('click', () => { clearTimeout(hold); if (video.paused) video.play().catch(() => {}); else video.pause(); });
   video.addEventListener('play', () => { play.textContent = 'pause'; });
   video.addEventListener('playing', () => { started = true; loop(); });
   video.addEventListener('pause', () => { play.textContent = 'play'; draw(); });
