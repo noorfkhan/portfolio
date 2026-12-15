@@ -193,29 +193,26 @@ dd b { display: block; font-size: 20px; }
 /* ---------- producing, leadership, & team building page: Aera Magazine ---------- */
 .lead { container-type: inline-size; flex: 1; background: #fff; overflow: hidden; }
 .lead img { display: block; height: auto; }
-.lead-top { position: relative; height: 46cqw; }
-.lead h1 { position: absolute; z-index: 5; left: 3cqw; top: 2.6cqw; display: flex; flex-wrap: wrap; gap: .55cqw 1.7cqw; width: 64cqw; line-height: 0; color: #e8749b; }
-.lead h1 svg { height: 4.7cqw; fill: currentColor; overflow: visible; }
-.lead-face { position: absolute; right: 3cqw; top: 3cqw; width: 30cqw; }
-/* little windows stepping down the page; --u scales the whole staircase */
-.stairs { --u: 1cqw; position: absolute; left: 3cqw; top: 16cqw; width: calc(var(--u) * 61); height: calc(var(--u) * 27); }
-.stairs .clip img { width: 100%; }
-.s1 { left: 0; top: 0; width: calc(var(--u) * 15); }
-.s2 { left: calc(var(--u) * 14.2); top: calc(var(--u) * 5.5); width: calc(var(--u) * 11); }
-.s3 { left: calc(var(--u) * 23.5); top: calc(var(--u) * 12.5); width: calc(var(--u) * 13); }
-.s4 { left: calc(var(--u) * 34.5); top: calc(var(--u) * 4); width: calc(var(--u) * 13); }
-.s5 { left: calc(var(--u) * 45); top: calc(var(--u) * 13.5); width: calc(var(--u) * 15.5); }
+/* tall narrow pink title: the black grotesk, stretched */
+.lead h1 { --tall: 1.75; margin: 1.6cqw 1.5cqw calc((var(--tall) - 1) * 4.15cqw + 1.2cqw); font: 400 4.6cqw/.9 "NHG Black", Helvetica, sans-serif; letter-spacing: -.038em; word-spacing: .07em; text-transform: uppercase; white-space: nowrap; color: #e8749b; transform: scaleY(var(--tall)); transform-origin: top; }
+.lead h1 b { font-family: "Inter Tight", Helvetica, sans-serif; font-weight: 900; } /* this cut of the grotesk has no "&" */
+.lead-top { position: relative; height: 43cqw; }
+.lead-top p { position: absolute; left: 19cqw; top: 0; width: 43cqw; color: var(--plum); font-size: 1.3cqw; line-height: 1.36; }
+.lead-face { position: absolute; right: 1.5cqw; top: 0; width: 30.5cqw; }
+/* little pictures stepping down the page; --u scales the whole staircase */
+.stairs { --u: 1cqw; position: absolute; left: 1.5cqw; top: 0; width: calc(var(--u) * 60.5); height: calc(var(--u) * 40); pointer-events: none; }
+.stairs img { position: absolute; }
+.s1 { left: 0; top: calc(var(--u) * .3); width: calc(var(--u) * 16); box-shadow: 0 0 0 1px #dcdcdc; }
+.s2 { left: calc(var(--u) * 14.5); top: calc(var(--u) * 19.8); width: calc(var(--u) * 16.6); }
+.s3 { left: calc(var(--u) * 30); top: calc(var(--u) * 22.6); width: calc(var(--u) * 18); }
 .lead-pair { display: grid; grid-template-columns: 1fr 1fr; }
 .lead-pair img { width: 100%; }
-.lead-text { display: grid; grid-template-columns: 30cqw 38cqw; justify-content: center; align-items: center; gap: 5cqw; padding: 7cqw 0; }
-.lead-text img { width: 100%; }
-.lead-text p { font-size: clamp(17px, 1.5cqw, 27px); line-height: 1.42; }
 @media (max-width: 900px) {
-  .lead-top { height: auto; padding: 26px 4cqw 34px; }
-  .lead h1 { position: static; width: auto; gap: 2cqw 3cqw; }
-  .lead h1 svg { height: 10.7cqw; }
-  .lead-face { position: static; width: 100%; margin: 26px 0; }
-  .stairs { --u: 1.51cqw; position: relative; left: 0; top: 0; }
-  .lead-text { grid-template-columns: 1fr; gap: 26px; padding: 34px 4cqw 48px; }
-  .lead-text p { order: -1; }
+  .lead h1 { --tall: 1.5; margin: 22px 4cqw calc((var(--tall) - 1) * 30cqw + 24px); font-size: 11.1cqw; }
+  .lead h1 span { display: block; }
+  .lead-top { height: auto; padding: 0 4cqw 30px; display: grid; gap: 26px; }
+  .lead-top p { position: static; width: auto; font-size: 17px; line-height: 1.42; }
+  .lead-face { position: static; width: 100%; }
+  .stairs { position: relative; left: 0; width: 100%; height: 60cqw; }
+  .s1 { width: 38cqw; top: 0; } .s2 { left: 25cqw; top: 16.5cqw; width: 34.5cqw; } .s3 { left: 55cqw; top: 8cqw; width: 37cqw; }
 }
