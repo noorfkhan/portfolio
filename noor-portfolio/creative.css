@@ -209,8 +209,9 @@ dd b { display: block; font-size: 20px; }
 .p6 { --x: 36.2; --y: 23; --w: 10.3; }
 .p7 { --x: 44.5; --y: 28.7; --w: 10.3; }
 .p8 { --x: 57.4; --y: 32.3; --w: 7.6; }
-.lead .blurb { position: absolute; left: 20.8cqw; top: 1.7cqw; width: 27.4cqw; font: 400 1.5cqw/1.2 var(--medium); letter-spacing: -.01em; text-transform: uppercase; }
-.lead .rest { position: absolute; left: 49.4cqw; top: 1.7cqw; width: 17cqw; font: 400 1.09cqw/1.28 var(--medium); }
+.lead .blurb { position: absolute; left: 20.8cqw; top: 1.7cqw; width: 27.4cqw; font: 400 1.5cqw/1.1 var(--medium); letter-spacing: -.01em; text-transform: uppercase; }
+.lead .rest { position: absolute; left: 49.4cqw; top: 1.7cqw; width: 17cqw; font: 400 1.09cqw/1.143 var(--medium); }
+.lead p { transform: scaleY(1.12); transform-origin: top; } /* same stretch as the title */
 .lead-face { position: absolute; left: 67.5cqw; top: 1.7cqw; width: 30.8cqw; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
 .lead-pair { display: grid; grid-template-columns: 1fr 1fr; }
 .lead-pair img { width: 100%; height: auto; }
@@ -220,7 +221,8 @@ dd b { display: block; font-size: 20px; }
   .lead-top { height: auto; padding: 8cqw 4cqw 30px; display: flex; flex-direction: column; gap: 24px; }
   .lead .blurb, .lead .rest, .lead-face { position: static; width: 100%; }
   .lead .blurb { order: -1; font-size: clamp(18px, 3.2cqw, 28px); }
-  .lead .rest { font-size: clamp(17px, 2.4cqw, 21px); line-height: 1.4; }
+  .lead .blurb { margin-bottom: 10px; }
+  .lead .rest { font-size: clamp(17px, 2.4cqw, 21px); line-height: 1.25; margin-bottom: 38px; }
   .stairs { --u: 1.555cqw; position: relative; inset: auto; width: 92cqw; height: calc(41.2 * var(--u)); margin-left: calc(-1.5 * var(--u)); }
   .pic { top: calc((var(--y) - 1.7) * var(--u)); }
   .p8 { --x: 52.9; --y: 17.2; }
