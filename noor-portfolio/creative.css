@@ -201,7 +201,7 @@ dd b { display: block; font-size: 20px; }
 .lead-top { position: relative; height: 49.6cqw; }
 .stairs { --u: 1cqw; position: absolute; inset: 0; }
 .pic { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
-.p1 { --x: 1.5; --y: 1.7; --w: 18.2; aspect-ratio: 4 / 3; object-position: 50% 66%; }
+.p1 { --x: 1.5; --y: 1.7; --w: 18.2; aspect-ratio: 4 / 3; }
 .p2 { --x: 4.6; --y: 17.7; --w: 10.3; }
 .p3 { --x: 13.4; --y: 14.9; --w: 10.3; }
 .p4 { --x: 19.9; --y: 24.7; --w: 10.3; }
