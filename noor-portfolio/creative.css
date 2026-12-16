@@ -14,6 +14,7 @@ button { font: inherit; color: inherit; }
 
 /* ---------- opening: white, stacked name and menu on top, chrome name along the bottom ---------- */
 html { scroll-behavior: smooth; }
+html.lenis { scroll-behavior: auto; height: auto; }
 .hero { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #fff; color: #000; text-align: center; }
 .hero-logo { padding-top: 8.2vh; font-family: var(--medium); font-size: clamp(38px, 4.05vw, 78px); line-height: .8; letter-spacing: -.02em; text-transform: uppercase; -webkit-text-stroke: .016em currentColor; }
 .hero nav { display: flex; justify-content: center; gap: .55em; margin-top: .55em; font-size: clamp(18px, 1.9vw, 36px); }

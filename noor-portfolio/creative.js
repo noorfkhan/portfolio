@@ -1,3 +1,18 @@
+// gliding scroll, same library and settings as the main portfolio (site.js), off for reduced motion
+(function () {
+  if (!window.Lenis || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const lenis = window.lenis = new Lenis({ lerp: 0.075, wheelMultiplier: 0.9, smoothWheel: true, syncTouch: false });
+  (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
+  document.querySelectorAll('dialog').forEach(d => d.setAttribute('data-lenis-prevent', '')); // pop-up windows scroll on their own
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const to = document.querySelector(a.hash);
+    if (!to || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault(); history.pushState(null, '', a.hash);
+    to.tabIndex = -1; to.style.outline = 'none'; to.focus({ preventScroll: true });
+    lenis.scrollTo(to);
+  }));
+})();
+
 // taskbar clock: the visitor's own date and time
 (function () {
   const d = document.querySelector('.date'), t = document.querySelector('.time');
