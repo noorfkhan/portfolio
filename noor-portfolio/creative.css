@@ -354,29 +354,32 @@ dd b { display: block; font-size: 20px; }
   .pin.a { position: absolute; left: auto; right: 12cqw; top: -8px; } .pin.c { left: 8cqw; top: auto; bottom: -6px; }
 }
 
-/* ---------- major reflection page: built from the about me section's title, headings and windows, with the contents folders ---------- */
-.reflect { flex: 1; padding-bottom: 30px; }
-.reflect .about { align-items: center; padding-top: 34px; padding-bottom: 34px; }
-.reflect .first { align-items: start; padding-top: 54px; }
-.reflect .first ~ .flip { grid-template-columns: minmax(0, 46fr) minmax(0, 45fr); } .reflect .flip .windows { order: -1; }
-.reflect .first ~ .about { grid-template-columns: minmax(0, 45fr) minmax(0, 46fr); }
-.reflect .title { width: min(100%, 520px); } .reflect .px { display: block; width: 100%; height: auto; margin-top: 6px; fill: currentColor; }
-.reflect .info .name { font: 400 clamp(28px, 2.9vw, 42px)/1.1 var(--medium); letter-spacing: -.025em; color: #e8749b; margin: 34px 0 12px; transform: scaleY(1.12); transform-origin: bottom; }
-.reflect .info h3 { scroll-margin-top: 80px; } .reflect .info h3:first-child { margin-top: 0; } .reflect .info .bio + h3 { margin-top: 44px; }
-.reflect .bio { max-width: 620px; } .reflect .flip .info { padding-left: 2vw; }
-.reflect .windows { padding: 0; }
-.reflect .win-photo.wide { aspect-ratio: 3 / 2; } .reflect .win-photo.tall { aspect-ratio: 4 / 5; } .reflect .win-photo.tall img { object-position: 50% 40%; }
-.reflect .win-photo video { width: 100%; height: 100%; object-fit: cover; }
-.reflect .win-photo.object, .reflect .win-photo.words { aspect-ratio: 4 / 3; }
-.reflect .object img { width: 74%; height: auto; object-fit: contain; filter: grayscale(1) drop-shadow(0 8px 10px rgba(40,30,60,.25)); } .reflect .object.mic img { position: absolute; right: 0; bottom: -18%; width: 68%; }
-.reflect blockquote { padding: 0 7%; font: 400 clamp(34px, 4.300vw, 70px)/.98 "NHG Black", "Inter Tight", Helvetica, sans-serif; letter-spacing: -.05em; color: #232622; }
-.reflect .big { width: 92%; } .reflect .inside { position: relative; z-index: 2; width: 78%; margin: -13% 0 0 22%; }
-.inside ul { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; padding: 12px 6px 10px; }
-.inside a { display: flex; align-items: center; gap: 10px; padding: 5px 4px; font-size: 17px; line-height: 1.15; } .inside a:hover { color: var(--plum-dark); text-decoration: underline; }
-.inside .folder { width: 34px; } .inside a:hover .folder { transform: translateY(-2px); }
-.reflect + .dock:not(:empty) { position: sticky; bottom: 0; z-index: 40; }
+/* ---------- major reflection: one upright magazine page, in hundredths of the page width ---------- */
+main:has(.mag) { overflow-x: clip; }
+.mag { container-type: inline-size; position: relative; flex: 1; background: #f4f3f3; color: #000; overflow: hidden; }
+.mag .corner { position: absolute; z-index: 5; font: 400 max(13px, 1.05cqw)/1 var(--medium); text-transform: uppercase; letter-spacing: .02em; }
+.mag .tl { left: 2.4cqw; top: 2.2cqw; } .mag .tr { right: 2.4cqw; top: 2.2cqw; } .mag .bl { left: 2.4cqw; bottom: 2.2cqw; } .mag .br { right: 2.4cqw; bottom: 2.2cqw; }
+.mag .tint { position: absolute; z-index: 2; left: 0; top: 5.500cqw; width: 29cqw; height: auto; }
+.mag .top { position: absolute; z-index: 2; left: 31.500cqw; top: 8.500cqw; width: 28cqw; height: 37cqw; object-fit: cover; object-position: 50% 72%; }
+.mag h1 { position: absolute; z-index: 4; right: 3cqw; top: 4.600cqw; width: 46cqw; text-align: right; font: 400 17cqw/.8 "NHG Black", "Inter Tight", Helvetica, sans-serif; letter-spacing: -.065em; }
+.mag h1 span { display: block; padding-right: .065em; }
+.mag h1 svg { display: block; width: 39cqw; height: auto; margin: -5cqw 0 0 5.500cqw; fill: #e8749b; overflow: visible; }
+.mag .num { position: absolute; z-index: 3; left: 25cqw; right: 3cqw; top: 28cqw; display: flex; justify-content: space-between; font: 400 29cqw/.74 var(--medium); letter-spacing: -.04em; color: #c3e0de; opacity: .86; }
+.mag .panel { position: relative; margin: 25cqw 9cqw 0; padding: 28.500cqw 3.400cqw 18.500cqw; background: #f8c8dc; }
+.mag .line { position: relative; z-index: 4; text-align: center; white-space: nowrap; font-size: 1.700cqw; line-height: 1; font-style: italic; letter-spacing: .1em; }
+.mag h2 { margin: 2.600cqw 0 2cqw; font: 400 4.300cqw/.94 "NHG Black", "Inter Tight", Helvetica, sans-serif; letter-spacing: -.045em; display: flex; justify-content: space-between; }
+.copy { columns: 3; column-gap: 2.200cqw; font-size: 1.060cqw; line-height: 1.36; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.copy p + p { text-indent: 1.6em; }
+.mag .last { position: absolute; z-index: 2; left: 36.500cqw; bottom: 4.500cqw; width: 27cqw; height: 35cqw; object-fit: cover; object-position: 50% 30%; }
+.mag .panel { margin-bottom: 24cqw; }
 @media (max-width: 1000px) {
-  .reflect .about:nth-child(n), .reflect .first ~ .about:nth-child(n) { grid-template-columns: minmax(0, 1fr); gap: 26px; } .reflect .flip .windows { order: 0; } .reflect .flip .info { padding-left: 0; } .reflect .bio { max-width: none; }
-  .reflect .big, .reflect .inside { width: 100%; margin-left: 0; } .reflect .inside { width: 92%; margin-left: 8%; margin-top: -8%; }
+  .mag .corner { font-size: 13px; } .mag .tl, .mag .bl { left: 16px; } .mag .tr, .mag .br { right: 16px; } .mag .tl, .mag .tr { top: 16px; } .mag .bl, .mag .br { bottom: 16px; }
+  .mag .tint { width: 44cqw; top: 66cqw; } .mag .top { left: 30cqw; top: calc(46px + 22cqw); width: 62cqw; height: 80cqw; }
+  .mag h1 { right: 4cqw; top: 58px; width: 92cqw; font-size: 33cqw; } .mag h1 svg { width: 84cqw; margin: -8cqw 0 0 8cqw; }
+  .mag .num { left: 6cqw; right: 6cqw; top: calc(46px + 84cqw); font-size: 46cqw; }
+  .mag .panel { margin: calc(46px + 72cqw) 5cqw 62cqw; padding: 54cqw 5cqw 44cqw; }
+  .mag .line { white-space: normal; font-size: 3.500cqw; line-height: 1.4; } .mag h2 { display: block; font-size: 13.500cqw; margin: 7cqw 0 5cqw; } .mag h2 span { display: block; }
+  .copy { columns: 1; font-size: clamp(16px, 2.300cqw, 20px); line-height: 1.45; text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+  .mag .last { left: 20cqw; width: 60cqw; height: 78cqw; bottom: 50px; }
 }
-@media (max-width: 720px) { .reflect .about { padding-top: 22px; padding-bottom: 26px; } .reflect .word { zoom: .85; } .inside a { font-size: 15px; gap: 7px; } .inside .folder { width: 26px; } .reflect blockquote { font-size: 10.500vw; } }
+@media (min-width: 700px) and (max-width: 1000px) { .copy { columns: 2; column-gap: 28px; } }
