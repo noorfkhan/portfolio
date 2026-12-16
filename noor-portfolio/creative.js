@@ -27,7 +27,7 @@
     win.addEventListener('pointerdown', () => { win.style.zIndex = ++top; });
     bar.addEventListener('pointerdown', e => {
       if (e.pointerType !== 'mouse' || e.button || e.target.closest('.x')) return;
-      const w = win.getBoundingClientRect(), a = document.querySelector('.about').getBoundingClientRect();
+      const w = win.getBoundingClientRect(), a = win.closest('.about').getBoundingClientRect();
       from = { x: e.clientX - dx, y: e.clientY - dy,
         l: dx + a.left - w.left, r: dx + a.right - w.right, t: dy + a.top - w.top, b: dy + a.bottom - w.bottom };
       bar.setPointerCapture(e.pointerId); e.preventDefault();

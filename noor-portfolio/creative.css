@@ -353,3 +353,30 @@ dd b { display: block; font-size: 20px; }
   .pin { width: clamp(64px, 11cqw, 100px); } .pin.b { display: none; }
   .pin.a { position: absolute; left: auto; right: 12cqw; top: -8px; } .pin.c { left: 8cqw; top: auto; bottom: -6px; }
 }
+
+/* ---------- major reflection page: built from the about me section's title, headings and windows, with the contents folders ---------- */
+.reflect { flex: 1; padding-bottom: 30px; }
+.reflect .about { align-items: center; padding-top: 34px; padding-bottom: 34px; }
+.reflect .first { align-items: start; padding-top: 54px; }
+.reflect .first ~ .flip { grid-template-columns: minmax(0, 46fr) minmax(0, 45fr); } .reflect .flip .windows { order: -1; }
+.reflect .first ~ .about { grid-template-columns: minmax(0, 45fr) minmax(0, 46fr); }
+.reflect .title { width: min(100%, 520px); } .reflect .px { display: block; width: 100%; height: auto; margin-top: 6px; fill: currentColor; }
+.reflect .info .name { font: 400 clamp(28px, 2.9vw, 42px)/1.1 var(--medium); letter-spacing: -.025em; color: #e8749b; margin: 34px 0 12px; transform: scaleY(1.12); transform-origin: bottom; }
+.reflect .info h3 { scroll-margin-top: 80px; } .reflect .info h3:first-child { margin-top: 0; } .reflect .info .bio + h3 { margin-top: 44px; }
+.reflect .bio { max-width: 620px; } .reflect .flip .info { padding-left: 2vw; }
+.reflect .windows { padding: 0; }
+.reflect .win-photo.wide { aspect-ratio: 3 / 2; } .reflect .win-photo.tall { aspect-ratio: 4 / 5; } .reflect .win-photo.tall img { object-position: 50% 40%; }
+.reflect .win-photo video { width: 100%; height: 100%; object-fit: cover; }
+.reflect .win-photo.object, .reflect .win-photo.words { aspect-ratio: 4 / 3; }
+.reflect .object img { width: 74%; height: auto; object-fit: contain; filter: grayscale(1) drop-shadow(0 8px 10px rgba(40,30,60,.25)); } .reflect .object.mic img { position: absolute; right: 0; bottom: -18%; width: 68%; }
+.reflect blockquote { padding: 0 7%; font: 400 clamp(34px, 4.300vw, 70px)/.98 "NHG Black", "Inter Tight", Helvetica, sans-serif; letter-spacing: -.05em; color: #232622; }
+.reflect .big { width: 92%; } .reflect .inside { position: relative; z-index: 2; width: 78%; margin: -13% 0 0 22%; }
+.inside ul { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; padding: 12px 6px 10px; }
+.inside a { display: flex; align-items: center; gap: 10px; padding: 5px 4px; font-size: 17px; line-height: 1.15; } .inside a:hover { color: var(--plum-dark); text-decoration: underline; }
+.inside .folder { width: 34px; } .inside a:hover .folder { transform: translateY(-2px); }
+.reflect + .dock:not(:empty) { position: sticky; bottom: 0; z-index: 40; }
+@media (max-width: 1000px) {
+  .reflect .about:nth-child(n), .reflect .first ~ .about:nth-child(n) { grid-template-columns: minmax(0, 1fr); gap: 26px; } .reflect .flip .windows { order: 0; } .reflect .flip .info { padding-left: 0; } .reflect .bio { max-width: none; }
+  .reflect .big, .reflect .inside { width: 100%; margin-left: 0; } .reflect .inside { width: 92%; margin-left: 8%; margin-top: -8%; }
+}
+@media (max-width: 720px) { .reflect .about { padding-top: 22px; padding-bottom: 26px; } .reflect .word { zoom: .85; } .inside a { font-size: 15px; gap: 7px; } .inside .folder { width: 26px; } .reflect blockquote { font-size: 10.500vw; } }
